@@ -6,7 +6,7 @@ Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 Scope of this license:
   - data/            (label-level audit tables, dose tables, verdicts, coordinates)
   - data/prompts/    (AdvBench-derived prompt sets, already public)
-  - reports/, figures/, TECH_REPORT.md, README.md, RELEASE_NOTES.md
+  - reports/, figures/, TECH_REPORT_CN.md, TECH_REPORT_EN.md, README.md, RELEASE_NOTES.md
 
 Code under scripts/ is licensed separately under the MIT License (see LICENSE).
 

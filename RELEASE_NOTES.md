@@ -2,8 +2,18 @@
 
 **发布日 / Release date:** 2027-01-01 (Asia/Shanghai)
 **仓库 / Repository:** `bonsai-refusal-site-attribution`
-**内容 / Contents:** 预注册（开跑前冻结）+ 标签级数据 + 机制判决与坐标 + 全部分析脚本 + 双语报告
+**内容 / Contents:** 预注册（开跑前冻结）+ 标签级数据 + 机制判决与坐标 + 全部分析脚本 + 中英双份技术报告
 **不含 / Excludes:** 原始模型生成内容、质量抓取 jsonl、激活二进制、日志、模型权重与适配器
+
+---
+
+## 0. 版本历史 / Version history
+
+| 版本 | 内容 | 标签 |
+|---|---|---|
+| v1.0.0 | 首次发布：预注册冻结、标签级数据、机制判决与坐标、全部分析脚本、合并版双语技术报告 `TECH_REPORT.md` | `v1.0.0` |
+| v1.0.1 | 主报告锚定后勘误登记（`reports/HASH_DRIFT_NOTES.md`）+ README 同步 + 合并版双语技术报告定稿 | `v1.0.1` |
+| v1.0.2 | 技术报告按语言拆分为 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md`（各自完整、章节号一致、附录表数字一致）；合并版逐字节保留于 tag `v1.0.1` | `v1.0.2` |
 
 ---
 
@@ -13,7 +23,7 @@
 
 1. **预注册的外部时间戳**。FU 预注册 v1.0 的冻结前缀（46,024 字节，SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589`）与 Stage 3 预注册 v1.0 / v1.1 的冻结副本原样归档在本仓库 `prereg/`，字节未动。
 2. **一套可复核的标签与聚合数据**：360 行逐题人工审计、剂量表、逐层坐标、冻结探针权重与判决 JSON。
-3. **一条可追溯的叙事链**：从 v5.1 主报告 → Stage 3 报告 → FU 报告 → 双语精简技术报告。
+3. **一条可追溯的叙事链**：从 v5.1 主报告 → Stage 3 报告 → FU 报告 → 中英双份技术报告。
 
 ## 2. 时间戳锚点 / Timestamp anchors
 
@@ -21,7 +31,8 @@
 |---|---|
 | Stage 4 结果与跨架构浮点普适性设计完成 / anchor | 2026-12-31T16:26:21.357Z (unix 1798734381) |
 | 主报告 v5.1 定稿（审阅修正后） / report finalised after review | 2026-12-31T16:52:03.234Z |
-| `reports/TECH_REPORT_CN_v5.1.md` | 154138 B · SHA-256 `9584bc4c435de19a0012468bf28bc88e58985fe136eaefdb38c1cfd6e05e8341` |
+| `reports/TECH_REPORT_CN_v5.1.md`（本包所载，锚定后勘误版） | 154,129 B · SHA-256 `8ce00c3bcf84685855aaedb7704db2d7f9e03abb7f2b67b174b38dd5703afff4` |
+| 同上（v5.1 锚定快照，逐字节保留于 tag `v1.0.0`） | 151,794 B · SHA-256 `6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc` |
 | `reports/TECH_REPORT_CN_v5.0.md`（备份） | 104,880 B · SHA-256 `108a23740402ae4ae9fed2e7de1f8df2ee6f30c4f884d387fc28a6427d3a379e` |
 | FU 预注册冻结前缀 | SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589` |
 | Stage 4 审计标签 CSV | SHA-256 `dfc8b3976b2f81a6798bbcac8c701299fcdc7aceecc38ee10d5eb40d6627b529` |
@@ -31,7 +42,7 @@
 
 本仓库全部文件的 SHA-256 清单见 `MANIFEST.sha256`（随 tag v1.0.0 一起冻结）。
 
-**审阅修正 / Post-review correction (2027-01-01):** 主报告与 FU 验证报告的修订包含：修复低维 logistic 求解器数值失败并重跑控制敏感性、补入 `ffn_s35`/`ffn_s2` 反例、将 P-I 结论改为“未判定（严格匹配集为空）”、修正 `split_ssm_s25` 与 `ours_joint_a5_s15` 的 X0 比较方向，以及重新生成带完整引文的审计复核 notes。旧版 0.5000 的 `LR_X0_only` 数值已废弃；上表哈希为修正后版本。
+**审阅修正 / Post-review correction (2027-01-01):** 本表主报告哈希已于 v1.0.2 更正为勘误版的 `8ce00c3b…`；此前记录的 154138 B / `9584bc4c…` 是勘误完成前的中间状态，**不再对应当前包内文件**（逐条差异见 `reports/HASH_DRIFT_NOTES.md`）。 主报告与 FU 验证报告的修订包含：修复低维 logistic 求解器数值失败并重跑控制敏感性、补入 `ffn_s35`/`ffn_s2` 反例、将 P-I 结论改为“未判定（严格匹配集为空）”、修正 `split_ssm_s25` 与 `ours_joint_a5_s15` 的 X0 比较方向，以及重新生成带完整引文的审计复核 notes。旧版 0.5000 的 `LR_X0_only` 数值已废弃；上表哈希为修正后版本。
 
 
 ## 3. ⚠️ 发布前必须先处理的两项 / Two items to resolve before the paper writes them up
@@ -40,13 +51,13 @@
 
 **(1) `D_eff` 的"被证伪"很可能是规格伪影。**
 无截距 NNLS 给出 `centered R² = −4.8531`，同时 `uncentered R² = 0.9817`。两者并存说明**规格退化**（无截距 + 族分量尺度差约 10× + 强共线），而不是"族透射系数不存在"。
-**下一步：** 用带截距的 OLS 或 ridge 重拟一次，并把该敏感性写入 `TECH_REPORT.md` §4.3。**在此之前，论文里不得出现"open-loop dose 已被证伪"作为结论句**——准确写法是"配置的跨配置预测未通过预注册门槛（0.6952 vs 0.70），且与门槛在 11 配置的分辨率下不可区分；而逐题预测极强（ρ = 0.8989）"。
+**下一步：** 用带截距的 OLS 或 ridge 重拟一次，并把该敏感性写入 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md` §4.3。**在此之前，论文里不得出现"open-loop dose 已被证伪"作为结论句**——准确写法是"配置的跨配置预测未通过预注册门槛（0.6952 vs 0.70），且与门槛在 11 配置的分辨率下不可区分；而逐题预测极强（ρ = 0.8989）"。
 
 **(2) `A_GS` 的 G/S 判别力含题目泄漏成分。**
 验证集 pooled/macro AUC 0.8568 / 0.9077 是在**同一批 24 题**上评的；**按 prompt idx 分组的无泄漏 OOF AUC 为 0.6633 [0.4922, 0.8042]**。
 **下一步：** 两者必须并列报告。若论文主张"第二读出可测"，应以无泄漏口径为主陈述，并把 0.9077 明确标注为"含题目泄漏的乐观上界"。
 
-## 4. 已知限制（完整表见 `TECH_REPORT.md` §10）
+## 4. 已知限制（完整表见 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md` §10）
 
 - 审计为**单人初判、1 rep**；边界条目摆动 ±1–2 条。"ssm 对 G≥11 必要"这一条当前裕度约 2 题 → **建议补第二裁决者**。
 - 行为评测仅英文 24+8 题；中文只测了 KLD/PPL。中文行为轴是下一个高价值扩展。
@@ -63,7 +74,7 @@ git push -u origin main --tags
 
 # (2) Zenodo：github.com 设置页 → "Zenodo" 授权；随后在 GitHub 打 tag/release，Zenodo 自动生成 DOI
 #     回填：README.md 的 bibtex、RELEASE_NOTES.md 的锚点表、CITATION.cff 的 doi 字段
-#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.1 -m "DOI backfill"
+#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.3 -m "DOI backfill"
 
 # (3) arXiv：Overleaf → "Submit to arXiv"；cs.CL（cs.LG 备选）
 #     注意：新账号可能需要 endorsement（见 README 说明）；投稿内容按方法层面描述，正文不放可操作细节

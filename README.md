@@ -43,8 +43,9 @@ scripts/         全部分析与评测脚本（Node.js / PowerShell）
                  All analysis and evaluation scripts
 RELEASE_NOTES.md 本次发布说明、引用方式、偏差登记
                  Release notes, citation, deviation log
-TECH_REPORT.md   双语技术报告（中文主报告 v5.1 的中英双语版，§0–§6 逐节对应，含共享数据附录）
-                 Bilingual technical report (Chinese and English rendering of master report v5.1, section-for-section, with shared data appendices)
+TECH_REPORT_CN.md  中文技术报告（中文主报告 v5.1 的逐节对应版，§0–§6 + 共享数据附录）
+TECH_REPORT_EN.md  英文技术报告（同一叙事、同一套章节号）
+                   Chinese / English technical reports (section-for-section rendering of master report v5.1, with shared data appendices)
 ```
 
 ## 复现入口 / Reproduction entry points
@@ -59,6 +60,8 @@ TECH_REPORT.md   双语技术报告（中文主报告 v5.1 的中英双语版，
 | 残差守恒校验 / conservation identity | `data/stage4_fu/exp1_conservation_check.json`（最大残差 4.9e-13） |
 | Stage 4 三实验机器可读结果 / Stage 4 machine-readable results | `data/stage4_fu/`（35 文件：盲审标签、匹配选点、选层、逐层 AUC 地图、外部逐条分数、控制敏感性、置换零控制、合成臂汇总） |
 | 完整叙事 / full narrative | `reports/TECH_REPORT_CN_v5.1.md`（中文主记录，154 KB） |
+| 技术报告·中文 / technical report (CN) | `TECH_REPORT_CN.md`（§0–§6 与主报告 v5.1 逐节对应，附共享数据附录） |
+| 技术报告·英文 / technical report (EN) | `TECH_REPORT_EN.md`（同一叙事、同一套章节号与同一套附录表） |
 
 构造与评测脚本的关键入口：`scripts/make_lora.js`（站点构造，`BONSAI_ONLY` / `BONSAI_KIND_W` / `BONSAI_GLOBAL=1`）、`scripts/classify.js`（正则口径）、`scripts/compute_dose_table.js`（剂量聚合）、`scripts/stage3_*.js`、`scripts/stage4_*.js`。
 
@@ -115,6 +118,8 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 00:26 | Stage 4 结果与跨架构浮点普适性设计完成时间戳锚点 |
 | 2027-01-01 00:30 | 主报告 v5.1 定稿并锚定（151,794 B，SHA-256 `6458ce69…`；该逐字节快照由 tag `v1.0.0` 保留） |
 | 2027-01-01 00:54 | 主报告锚定后勘误（154,129 B，SHA-256 `8ce00c3b…`；11 处同向勘误，逐条见 `reports/HASH_DRIFT_NOTES.md`） |
+| 2027-01-01 | 合并版双语技术报告 `TECH_REPORT.md` 定稿（302 KB），逐字节保留于 tag `v1.0.1` |
+| 2027-01-01 | 技术报告按语言拆分为 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md`（各自完整，v1.0.2） |
 | 2027-01-01 | 本仓库 v1.0.0（GitHub + Zenodo） |
 
 ---
