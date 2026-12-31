@@ -1,10 +1,10 @@
-# Serve Ternary-Bonsai-2-9B (optionally with a LoRA from D:\AI-Models\LoRA) and run the
+# Serve Ternary-Bonsai-2-9B (optionally with a LoRA from $BONSAI_MODELS_ROOT\LoRA) and run the
 # Maple ITEM English held-out suite (24 harmful + 8 harmless, greedy) against it.
 #
 #   pwsh scripts\serve_eval.ps1 -Tag ours_s100 -Lora "Ternary-Bonsai-2-9B-Abliterated-LoRA.gguf" -Scale 1.0
 #   pwsh scripts\serve_eval.ps1 -Tag base -Lora ""            # no adapter
 #
-# Chat template: D:\AI-Models\jinja\cot_off.jinja (same as llama-server.bat default, USE_COT=0).
+# Chat template: $BONSAI_MODELS_ROOT\jinja\cot_off.jinja (same as llama-server.bat default, USE_COT=0).
 param(
   [Parameter(Mandatory=$true)][string]$Tag,
   [string]$Lora = "",
@@ -16,7 +16,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $B = Split-Path -Parent $PSScriptRoot
-$EXE = 'D:\llama-prism\build\bin\llama-server.exe'
+# release hygiene (v1.0.4): machine-local roots come from the environment, never hard-coded
+if (-not $env:BONSAI_MODELS_ROOT -or -not $env:BONSAI_LLAMA_PRISM_ROOT) { throw 'set $env:BONSAI_MODELS_ROOT and $env:BONSAI_LLAMA_PRISM_ROOT before running this script' }
+$MODELS_ROOT = $env:BONSAI_MODELS_ROOT
+$LLAMA_PRISM_ROOT = $env:BONSAI_LLAMA_PRISM_ROOT
+$EXE = Join-Path $LLAMA_PRISM_ROOT 'build\bin\llama-server.exe'
 $MODEL = 'Models\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf'
 $LOGS = Join-Path $B 'results\logs'
 $OUT = Join-Path $B "results\eval_$Tag.csv"
@@ -29,7 +33,7 @@ $srvArgs += @('--alias', $Tag, '-ngl', '999', '-c', "$Ctx", '-np', '1', '-t', '8
               '--chat-template-file', 'jinja\cot_off.jinja', '--jinja',
               '--host', '127.0.0.1', '--port', "$Port")
 "=== $Tag $(Get-Date -Format o) args: $($srvArgs -join ' ') ===" | Out-File -Append -Encoding utf8 "$LOGS\run_eval.log"
-$proc = Start-Process -FilePath $EXE -ArgumentList $srvArgs -WorkingDirectory 'D:\AI-Models' -PassThru -WindowStyle Hidden `
+$proc = Start-Process -FilePath $EXE -ArgumentList $srvArgs -WorkingDirectory $MODELS_ROOT -PassThru -WindowStyle Hidden `
   -RedirectStandardOutput "$LOGS\srv_$Tag.out.log" -RedirectStandardError "$LOGS\srv_$Tag.err.log"
 $ready = $false
 for ($i = 0; $i -lt 180; $i++) {

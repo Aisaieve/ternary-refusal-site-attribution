@@ -1,7 +1,7 @@
 # Stage 3 Follow-up 实验报告（v1.0）
 
 生成日期：2026-12-31  
-工作根：`C:\Users\Administrator\Documents\AI\Ablation\Bonsai`  
+工作根：`<WORK_ROOT>`（Bonsai 工作根；本地绝对路径已按发布卫生规则脱敏，字面映射见 `reports/PRIVACY_AUDIT.md`）  
 前置基线：Stage 3 v5.0 已完成并交付（G0–G5、主口径 G2 纯 R、G3 `split_ffn_s1` 判 `W1`、G5 7 标尺均不能预测 G）。  
 本报告只记录 follow-up 新增实验，不改写 Stage 3 冻结配置表与 G0–G5 主判。
 

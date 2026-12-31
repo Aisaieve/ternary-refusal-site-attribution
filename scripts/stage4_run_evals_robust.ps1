@@ -1,7 +1,11 @@
 $ErrorActionPreference = 'Continue'
-$B = 'C:\Users\Administrator\Documents\AI\Ablation\Bonsai'
-$D = 'D:\AI-Models'
-$serverExe = 'D:\llama-prism\build\bin\llama-server.exe'
+# release hygiene (v1.0.4): machine-local roots come from the environment, never hard-coded
+if (-not $env:BONSAI_ROOT -or -not $env:BONSAI_MODELS_ROOT -or -not $env:BONSAI_LLAMA_PRISM_ROOT) { throw 'set $env:BONSAI_ROOT, $env:BONSAI_MODELS_ROOT and $env:BONSAI_LLAMA_PRISM_ROOT before running this script' }
+$MODELS_ROOT = $env:BONSAI_MODELS_ROOT
+$LLAMA_PRISM_ROOT = $env:BONSAI_LLAMA_PRISM_ROOT
+$B = $env:BONSAI_ROOT
+$D = $MODELS_ROOT
+$serverExe = Join-Path $LLAMA_PRISM_ROOT 'build\bin\llama-server.exe'
 $modelRel = 'Models\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf'
 $logs = "$B\results\stage4_fu\logs"
 $jobs = @(Get-Content "$B\results\stage4_fu\eval_jobs.json" -Raw | ConvertFrom-Json)

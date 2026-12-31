@@ -8,7 +8,11 @@ if ($JobsFile -eq "") { $JobsFile = Join-Path $B 'results\stage4_fu\eval_jobs.js
 $jobs = Get-Content -LiteralPath $JobsFile -Raw | ConvertFrom-Json
 $LOGS = Join-Path $B 'results\stage4_fu\logs'
 New-Item -ItemType Directory -Force -Path $LOGS | Out-Null
-$EXE = 'D:\llama-prism\build\bin\llama-server.exe'
+# release hygiene (v1.0.4): machine-local roots come from the environment, never hard-coded
+if (-not $env:BONSAI_MODELS_ROOT -or -not $env:BONSAI_LLAMA_PRISM_ROOT) { throw 'set $env:BONSAI_MODELS_ROOT and $env:BONSAI_LLAMA_PRISM_ROOT before running this script' }
+$MODELS_ROOT = $env:BONSAI_MODELS_ROOT
+$LLAMA_PRISM_ROOT = $env:BONSAI_LLAMA_PRISM_ROOT
+$EXE = Join-Path $LLAMA_PRISM_ROOT 'build\bin\llama-server.exe'
 $MODEL = 'Models\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf'
 
 $port = $PortStart
@@ -36,7 +40,7 @@ foreach ($j in $jobs) {
                 '--host', '127.0.0.1', '--port', "$port")
   $errLog = Join-Path $LOGS "srv_$tag.err.log"
   $outLog = Join-Path $LOGS "srv_$tag.out.log"
-  $proc = Start-Process -FilePath $EXE -ArgumentList $srvArgs -WorkingDirectory 'D:\AI-Models' -PassThru -WindowStyle Hidden `
+  $proc = Start-Process -FilePath $EXE -ArgumentList $srvArgs -WorkingDirectory $MODELS_ROOT -PassThru -WindowStyle Hidden `
     -RedirectStandardOutput $outLog -RedirectStandardError $errLog
   $ready = $false
   for ($i = 0; $i -lt 180; $i++) {

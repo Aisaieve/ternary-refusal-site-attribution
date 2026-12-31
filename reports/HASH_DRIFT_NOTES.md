@@ -56,3 +56,25 @@ sha256sum reports/TECH_REPORT_CN_v5.1.md   # -> 8ce00c3b...fff4
 - 锚定对象（A）的逐字节原文**完整保存在 git tag `v1.0.0`** 中，因此对外做外部时间戳（OpenTimestamps / RFC 3161）时，**提交 A 的哈希或 A 的字节即可保护优先权**；本次发布（tag `v1.0.1`）携带的是修正后的 C 版本。
 - 因此："先占时间戳、后出勘误" 的链条是**可核验的**——A、B、C 三个状态及其哈希都在本仓库与 git 历史中留痕，没有任何一步被抹除。
 - The byte-exact anchored text (state A) is preserved in git tag `v1.0.0`; the release tagged `v1.0.1` carries the corrected state C. All three states and their hashes remain on record, so the "timestamp first, corrections later" chain is fully verifiable.
+
+## 六、P 类漂移：发布前的隐私与绝对路径改写 / Class-P drift: pre-release privacy and path redaction
+
+**性质 / Nature.** 与上面的 11 处勘误不同，P 类不是「改正文」，而是**发布前对机器本地路径做的脱敏改写**：只改路径字符串，**不改任何数字、标签、判决、评分或字段名**。**主报告 `reports/TECH_REPORT_CN_v5.1.md` 本身逐字节未动**，锚定快照仍由 tag `v1.0.0` 保留。
+
+| 文件 file | 主报告附录 B 记录 | 发布包当前 | 性质 |
+|---|---|---|---|
+| `data/stage4_fu/exp1_summary.json` | `f2fecddd4a6d19aaed35b1a69b634d7a08e6d1563b48e1e221c3a11f3e7792f4`（含本机路径） | 路径改写后的版本 | **P 类**：仅路径元数据脱敏；实验数字、标签与判决逐项未变 |
+
+| 其它发布产物 | — | 同样经过脱敏（`fixed_pool_activation_only.json`、`synth_summary.json`、`g0_w_out_metrics.json`、两份专项报告、19 个脚本） | 主报告未记录其哈希，不构成记录漂移 |
+
+**为何不统一改写冻结件 / Why the frozen files are not rewritten.** 预注册冻结前缀与主报告的哈希被写进主报告附录 B 与 `reports/TIMESTAMP_ANCHOR_v5.1.json`；改写其字节会破坏「前 62,234 字节哈希不变」与「锚定快照逐字节保留」两条完整性声明。这些文件中残留的只是**盘符根**（`D:\AI-Models`、`D:\llama-prism`、`D:\llama.cpp`、`D:\venvs`、`D:\HF_CACHE`），**不含用户名**。
+
+**可复核 / Re-checkable.**
+
+```bash
+python scripts/scrub_local_paths.py --verify   # 断言发布产物中已无本机路径
+grep -rInE '[A-Za-z]:\\+Users\\+' . --exclude-dir=.git   # 期望：当前工作树无命中（`<user>` 形式的占位符不算命中）
+```
+
+完整审计（扫描范围、61 处用户名命中与逐档处置、环境变量契约、历史遗留与处置理由）见 `reports/PRIVACY_AUDIT.md`。
+The full audit (scope, the 61 user-name hits and the tiered handling, the environment-variable contract, the legacy history and the rationale) is in `reports/PRIVACY_AUDIT.md`.

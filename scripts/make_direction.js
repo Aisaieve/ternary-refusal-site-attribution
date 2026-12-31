@@ -1,4 +1,5 @@
 // Per-layer refusal direction for Ternary-Bonsai-2 family (qwen35, PTQ1_0).
+const MODELS_ROOT = process.env.BONSAI_MODELS_ROOT || '';
 //   r_l = normalize( mean(act_harmful_l) - mean(act_harmless_l) )
 // attn_residual dumps -> direction for the attention-block residual writers (ssm_out / attn_output)
 // l_out dumps         -> direction for ffn_down
@@ -17,7 +18,7 @@ const RES = path.join(ROOT, 'results');
 fs.mkdirSync(DIR, { recursive: true }); fs.mkdirSync(RES, { recursive: true });
 const SFX = process.env.BONSAI_SFX || '';
 const EXISTING = process.env.BONSAI_EXISTING !== undefined ? process.env.BONSAI_EXISTING
-  : (SFX === '' ? 'D:\\AI-Models\\LoRA\\Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf' : '');
+  : (SFX === '' ? MODELS_ROOT + '\\LoRA\\Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf' : '');
 
 function loadDump(file) {
   const b = fs.readFileSync(file);

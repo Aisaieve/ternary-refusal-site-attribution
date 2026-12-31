@@ -1,6 +1,6 @@
 {
   "schema": "stage3_g0_w_out_metrics_v1",
-  "modelPath": "C:\\Users\\Administrator\\Documents\\AI\\Ablation\\Bonsai\\results\\stage3\\w_out_frozen.json",
+  "modelPath": "<WORK_ROOT>\\results\\stage3\\w_out_frozen.json",
   "modelSha256": "99f40b98a807bab77521e5792a72e3e7e1321cdefb31d0751fd25e4fc38adc35",
   "train": {
     "nHarmful": 40,

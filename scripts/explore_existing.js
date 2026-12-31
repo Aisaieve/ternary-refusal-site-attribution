@@ -1,11 +1,13 @@
-// Inspect the existing D:\AI-Models\LoRA\Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf
+// Inspect the existing LoRA under $BONSAI_MODELS_ROOT\LoRA\Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf
 // and verify our PTQ1_0 decoder + Hadamard-fold formula reproduces its lora_a from its lora_b.
 'use strict';
 const fs = require('fs'); const path = require('path');
 const C = require('./common');
 
-const BASE = process.argv[2] || 'D:\\AI-Models\\Models\\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf';
-const LORA = process.argv[3] || 'D:\\AI-Models\\LoRA\\Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf';
+const MODELS_ROOT = process.env.BONSAI_MODELS_ROOT;
+if (!MODELS_ROOT) throw new Error('set BONSAI_MODELS_ROOT to the local model root');
+const BASE = process.argv[2] || path.join(MODELS_ROOT, 'Models', 'Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf');
+const LORA = process.argv[3] || path.join(MODELS_ROOT, 'LoRA', 'Ternary-Bonsai-2-9B-Uncensored-LoRA.gguf');
 
 const L = C.parseGGUF(LORA, { headerBytes: 64 * 1024 * 1024 });
 console.log('LoRA:', LORA, 'size', L.size, 'tensors', L.tensors.size, 'dataStart', L.dataStart);

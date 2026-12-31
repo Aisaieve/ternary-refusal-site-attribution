@@ -31,8 +31,8 @@ A reproducible artifact: the pre-registrations (frozen before the runs, with SHA
 ```
 prereg/          开跑前冻结的预注册与冻结前缀备份（含 SHA-256 锚点）
                  Pre-registrations frozen before the runs, with SHA-256 anchors
-reports/         主技术报告（中文 v5.1）、Stage 3 报告、Stage 4 FU 专项报告、时间戳锚点
-                 Master report (CN v5.1), Stage 3 report, Stage 4 FU validation report, timestamp anchor
+reports/         主技术报告（中文 v5.1）、Stage 3 报告、Stage 4 FU 专项报告、哈希漂移登记、隐私与路径审计、时间戳锚点
+                 Master report (CN v5.1), Stage 3 report, Stage 4 FU validation report, hash-drift register, privacy audit, timestamp anchor
 data/            标签级与聚合数据（审计表、剂量表、判决 JSON、逐层坐标、探针权重）
                  Label-level and aggregate data (audit table, dose table, verdicts, layer-wise coordinates, probe weights)
 data/prompts/    评测题集（AdvBench 衍生，公开）
@@ -91,6 +91,15 @@ ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语
 - **双重用途的残余风险如实公示**：本仓库的方法学原则上可被反向用于更有效的拒答移除，缓解措施（不发布产物、预注册锚定、逐题可审计）降低而**不能消除**这一张力。
 - **引用义务**：引用任何结论时必须一并引用报告的 §5.3（适用边界与未完成清单）与 §10（偏差登记），否则构成选择性引用。
 
+### 发布卫生（绝对路径与隐私）/ Release hygiene (absolute paths and privacy)
+
+- 仓库内**不含本地用户名或家目录路径**：机器可读产物中的本机路径统一写成 `<WORK_ROOT>` 占位符；脚本的本地根改由环境变量提供（`BONSAI_ROOT` / `BONSAI_ABLATION_ROOT` / `BONSAI_MODELS_ROOT` / `BONSAI_LLAMA_PRISM_ROOT`），缺失即报错而非回落到某台机器的路径。
+  **No local user name or home-directory path ships here**: machine-readable artefacts carry a `<WORK_ROOT>` placeholder, and every script takes its local roots from the environment (`BONSAI_ROOT` / `BONSAI_ABLATION_ROOT` / `BONSAI_MODELS_ROOT` / `BONSAI_LLAMA_PRISM_ROOT`), failing fast when they are unset.
+- 脱敏**只改路径字符串，不改任何数字、标签、判决**；可用 `python scripts/scrub_local_paths.py --verify` 复核。
+  The rewrite **touches path strings only, never a number, a label or a verdict**; `python scripts/scrub_local_paths.py --verify` re-asserts it.
+- 预注册冻结快照与时间戳锚定的主报告**保持逐字节不变**（其中残留的仅为盘符根，不含用户名）——理由、映射与历史遗留见 `reports/PRIVACY_AUDIT.md`。
+  The frozen pre-registration snapshots and the timestamp-anchored master report stay byte-identical (only drive roots remain there, no user name) - rationale, mapping and legacy history are in `reports/PRIVACY_AUDIT.md`.
+
 ---
 
 ## 已知限制与偏差登记 / Known limitations and deviations
@@ -136,6 +145,7 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 | 合并版双语技术报告 `TECH_REPORT.md` 定稿（302 KB），逐字节保留于 tag `v1.0.1` |
 | 2027-01-01 | 技术报告按语言拆分为 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md`（各自完整，v1.0.2） |
 | 2027-01-01 | 伦理声明与声明适用范围落地（`ETHICS.md` + 两份报告 §14），v1.0.3 |
+| 2027-01-01 | 发布前隐私与绝对路径审计：本地用户名 61 → 0，脚本改为环境变量可移植，v1.0.4 |
 | 2027-01-01 | 本仓库 v1.0.0（GitHub + Zenodo） |
 
 ---

@@ -758,7 +758,7 @@ Bonsai 每类站点单独挂闭式 LoRA（其余站点 scale=0，`BONSAI_GLOBAL=
 
 用户提出的"跑 BF16 GGUF"路线经本地源码核实**完全成立，且对 Qwen3.5 系比另起 HF 推理管线更省事**。
 
-- **二进制与 C++ 架构已就绪**：`D:\llama-prism\build\bin\` 下已有编译好的 `llama-server.exe`、`llama-dump-act.exe`、`llama-quantize.exe`；`D:\llama-prism\src\llama-arch.cpp`（及 `D:\llama.cpp`）中同时存在 `{ LLM_ARCH_QWEN35, "qwen35" }`（另有 `qwen35moe`）与 `{ LLM_ARCH_GEMMA4, "gemma4" }`（另有 `gemma4-assistant`）。GGUF 转换器已有对应类：`conversion/qwen.py` 含 `Qwen3_5TextModel`（纯文本主干导出，视觉塔独立走 mmproj，天然剥离 vision）；`conversion/gemma.py` 含 `Gemma4Model`。
+- **二进制与 C++ 架构已就绪**：`<llama-prism-root>\build\bin\` 下已有编译好的 `llama-server.exe`、`llama-dump-act.exe`、`llama-quantize.exe`；`<llama-prism-root>\src\llama-arch.cpp`（及 `<llama.cpp-root>`）中同时存在 `{ LLM_ARCH_QWEN35, "qwen35" }`（另有 `qwen35moe`）与 `{ LLM_ARCH_GEMMA4, "gemma4" }`（另有 `gemma4-assistant`）。GGUF 转换器已有对应类：`conversion/qwen.py` 含 `Qwen3_5TextModel`（纯文本主干导出，视觉塔独立走 mmproj，天然剥离 vision）；`conversion/gemma.py` 含 `Gemma4Model`。（主报告 v5.1 §6.3 在此处记录的是作者机器上的字面本地路径；本发布版按可移植性改写为符号根，字面映射见 `reports/PRIVACY_AUDIT.md`。）
 - **自研 `llama-dump-act` 的适配边界**：工具头注释即标明 `for Ternary-Bonsai (qwen35) and Maple`，按计算图节点名抓 `model.input_embed`（映射为 `h_in-0`）以及 `attn_residual-<N>`、`l_out-<N>`，并跳过非 `GGML_TYPE_F32` 张量。因此对 **Qwen3.5 BF16 GGUF**（架构同为 `qwen35`，计算图命名规则一致），现有工具预期可直接抓 `h_in` / `attn_residual` / `l_out`，模块 fresh 量按 FU 公式差分得到，现有 server 评测、`cot_off.jinja`、首 token/前缀一致性脚本与 LoRA 闭式工具链可直接复用；对 **Gemma 4 BF16 GGUF**，必须先核对 `gemma4` 图的节点命名与 **PLE 注入点相对这两个节点的位置**，若 PLE 在 `l_out` 之后或节点名不同，需按源码调整 dump 匹配或另算 PLE 项，**先用守恒自检通过后再批量抓**。
 - **BF16 精度与转换参数**：官方 HF 权重本身 dtype 就是 `bfloat16`，所以 **BF16 GGUF 就是原浮点基座精度，不存在三值量化混杂**；不需要也不建议转 fp32。转换时必须显式传 `--outtype bf16`（很多流程默认 `f16`，会把 bf16 舍入成 fp16、引入本可避免的小偏差）；跑 server/dump 时 KV cache 类型显式固定（如 `-ctk bf16 -ctv bf16`）并全文一致。
 - **编辑路径优势**：浮点模型不再需要"绕开 trit 离散权重"的折叠基技巧——闭式 rank-1 编辑既可直接写成 `out_proj` / `down_proj` 上的精确 BF16 权重增量，也可写成等价的运行时 rank-1 LoRA 适配器（沿用已验证过的 attn/ssm/ffn LoRA 闭式精度：方向余弦 ≈1.0、闭式预测余弦 ≈1.0、幅度比 0.9992–1.0001），实现按配置热切换而无需每次重打包整模型 GGUF。形式上仍保持 `y' = y − s·r(rᵀy)` 的精确线性投影，和 Bonsai 的三值折叠基闭式编辑在代数上完全同构。
@@ -954,9 +954,9 @@ Bonsai 每类站点单独挂闭式 LoRA（其余站点 scale=0，`BONSAI_GLOBAL=
 | `data/stage3/X0_SIGN_NOTE.md` | 坐标正负号与特征口径的赛前冻结说明 | — |
 | `data/stage3_fu/fu_site_amount_2x2.csv` / `fu_dose_match.csv` / `fu_readout_map.csv` | 等写入量 2×2 主表、配平表、逐层读出地图 | 8 / — / 32 层 |
 | `data/stage4_fu/` | Stage 4 三实验全部机器可读结果（盲审标签、匹配选点、选层、逐层 AUC 地图、外部逐条分数、控制敏感性、置换零控制、合成臂汇总） | 35 文件 |
-| `reports/` | 中文主报告 v5.1 + Stage 3 专项报告 + Stage 3 follow-up 报告 + Stage 4 FU 专项报告 + 哈希漂移登记 + 时间戳锚点 | 7 文件 |
+| `reports/` | 中文主报告 v5.1 + Stage 3 专项报告 + Stage 3 follow-up 报告 + Stage 4 FU 专项报告 + 哈希漂移登记 + 隐私与路径审计 + 时间戳锚点 | 8 文件 |
 | `figures/` | SVG 图（剂量-行为散点、逐层 AUC 地图、站点-写入量 2×2、配对 AUC、类别堆叠） | 13 |
-| `scripts/` | 全部分析与评测脚本（Node.js / PowerShell） | 73 |
+| `scripts/` | 全部分析与评测脚本（Node.js / PowerShell；含发布卫生脚本 `scrub_local_paths.py`） | 74 |
 | `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md` | 中英双份技术报告（中文主报告 v5.1 的逐节对应版） | 2 文件 |
 | `ETHICS.md` | 伦理声明、安全边界与声明适用范围（中英双语） | 1 文件 |
 
@@ -980,7 +980,7 @@ node scripts/stage3_g0_freeze.js ... node scripts/stage3_g5_metrics.js
 node scripts/stage4_exp1_analysis.js
 ```
 
-关键入口脚本：`scripts/make_lora.js`（站点构造）、`scripts/classify.js`（正则口径）、`scripts/compute_dose_table.js`（剂量聚合）、`scripts/stage3_*.js`（G0–G5）、`scripts/stage4_*.js`（F3–F5）。全部哈希见 `MANIFEST.sha256`（271 条，本版已重算）。
+关键入口脚本：`scripts/make_lora.js`（站点构造）、`scripts/classify.js`（正则口径）、`scripts/compute_dose_table.js`（剂量聚合）、`scripts/stage3_*.js`（G0–G5）、`scripts/stage4_*.js`（F3–F5）。全部哈希见 `MANIFEST.sha256`（273 条，本版已重算）。
 
 ## 13. 定位与最近邻 / Positioning and nearest neighbours
 

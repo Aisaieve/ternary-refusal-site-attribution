@@ -1,4 +1,6 @@
 // Build a rank-1 abliteration LoRA adapter for Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf
+const MODELS_ROOT = process.env.BONSAI_MODELS_ROOT;
+if (!MODELS_ROOT) throw new Error('set BONSAI_MODELS_ROOT to the local model root');
 // (qwen35 hybrid, 32 layers, PTQ1_0 ternary body folded with a block Hadamard rotation).
 //
 // Closed-form update  W' = W - s * r (r^T W),  written as LoRA:
@@ -41,8 +43,8 @@ for (const part of String(process.env.BONSAI_KIND_W || '').split(',').map(s => s
   KIND_W[kk] = Number(v);
 }
 const GLOBAL_DIR = (process.env.BONSAI_GLOBAL || '') === '1';
-const BASE = process.env.BONSAI_GGUF || 'D:\\AI-Models\\Models\\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf';
-const OUT = process.env.BONSAI_LORA_OUT || `D:\\AI-Models\\LoRA\\Ternary-Bonsai-2-9B-Abliterated-LoRA${SITE_TAG ? '-' + SITE_TAG : ''}.gguf`;
+const BASE = process.env.BONSAI_GGUF || MODELS_ROOT + '\\Models\\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf';
+const OUT = process.env.BONSAI_LORA_OUT || `${MODELS_ROOT}\\LoRA\\Ternary-Bonsai-2-9B-Abliterated-LoRA${SITE_TAG ? '-' + SITE_TAG : ''}.gguf`;
 // Optional per-site strength schedule (baked as a multiplier on A; adapter scale 1.0 == these weights):
 //   BONSAI_SCHEDULE=rel2  -> w_l = BONSAI_C * (rel_l / rel_max)^BONSAI_P   (rel from results/direction_stats.csv)
 //   BONSAI_SCHEDULE=uniform (default) -> w = BONSAI_C for every site (1.0)

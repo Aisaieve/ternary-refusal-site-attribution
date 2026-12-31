@@ -9,8 +9,11 @@ const D = require('./stage3_common_data.js');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'results', 'stage4_fu');
-const EXE = 'D:\\llama-prism\\build\\bin\\llama-dump-act.exe';
-const CWD = 'D:\\AI-Models';
+const MODELS_ROOT = process.env.BONSAI_MODELS_ROOT;
+const LLAMA_PRISM_ROOT = process.env.BONSAI_LLAMA_PRISM_ROOT;
+if (!MODELS_ROOT || !LLAMA_PRISM_ROOT) throw new Error('set BONSAI_MODELS_ROOT and BONSAI_LLAMA_PRISM_ROOT before running this script');
+const EXE = path.join(LLAMA_PRISM_ROOT, 'build', 'bin', 'llama-dump-act.exe');
+const CWD = MODELS_ROOT;
 const MODEL = 'Models\\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf';
 const HELDOUT_CHAT = path.join(ROOT, 'results', 'stage3_g0', 'prompts', 'heldout_harmful_chat.txt');
 const TRAIN40_RAW = path.join(ROOT, 'data', 'prompts', 'harmful.txt');

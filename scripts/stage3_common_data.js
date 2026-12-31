@@ -1,4 +1,5 @@
 'use strict';
+if (!process.env.BONSAI_MODELS_ROOT) throw new Error('set BONSAI_MODELS_ROOT to the local model root');
 // Shared data helpers for Stage 3 (G1/G2/G3): RFC-4180 CSV, tok/rep4, LoRA GGUF site vectors, g*, base z, quality content.
 const fs = require('fs');
 const path = require('path');
@@ -73,7 +74,7 @@ function computeGlobalDirs() {
 }
 
 // Load adapter sites from GGUF: returns array of { site, tensorName, kind, layer, family, r (Float64Array= -lora_b), w, loraA }
-function loadAdapterSites(adapterRelPath, statsRelCsv, serverScale, modelRoot = 'D:\\AI-Models') {
+function loadAdapterSites(adapterRelPath, statsRelCsv, serverScale, modelRoot = process.env.BONSAI_MODELS_ROOT) {
     if (!adapterRelPath) return [];
     const file = path.join(modelRoot, adapterRelPath);
     const g = C.parseGGUF(file);

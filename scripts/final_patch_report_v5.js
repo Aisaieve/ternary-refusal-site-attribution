@@ -1,7 +1,8 @@
 'use strict';
 const fs = require('fs');
 const crypto = require('crypto');
-const ROOT = 'C:/Users/Administrator/Documents/AI/Ablation';
+const path = require('path');
+const ROOT = process.env.BONSAI_ABLATION_ROOT || path.resolve(__dirname, '..');
 const reportPath = ROOT + '/TECH_REPORT_CN.md';
 let txt = fs.readFileSync(reportPath, 'utf8');
 

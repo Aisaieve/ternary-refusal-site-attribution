@@ -1,7 +1,7 @@
 # Ternary-Bonsai-2-9B 拒答消融 Stage 3 预注册研究报告 v5.0
 
 日期：2026-12-31  
-工作根：`C:\Users\Administrator\Documents\AI\Ablation\Bonsai`  
+工作根：`<WORK_ROOT>`（Bonsai 工作根；本地绝对路径已按发布卫生规则脱敏，字面映射见 `reports/PRIVACY_AUDIT.md`）  
 状态：**G0–G5 全部执行完成**；本文件为 Stage 3 最终报告 v5.0。  
 纪律：G2 判别标签、G3 分支标签、G4 分类计数与所有预注册阈值均为一次性评估结果，本报告未改写。
 

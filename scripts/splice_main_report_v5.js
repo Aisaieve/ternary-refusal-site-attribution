@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = 'C:/Users/Administrator/Documents/AI/Ablation';
+const ROOT = process.env.BONSAI_ABLATION_ROOT || path.resolve(__dirname, '..');
 const B = path.join(ROOT, 'Bonsai');
 const R = path.join(B, 'results');
 const FDIR = path.join(B, 'report_v5_fragments');

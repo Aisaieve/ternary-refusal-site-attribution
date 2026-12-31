@@ -4,9 +4,12 @@ const fs = require('fs');
 const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 
-const B = 'C:\\Users\\Administrator\\Documents\\AI\\Ablation\\Bonsai';
-const D = 'D:\\AI-Models';
-const EXE = 'D:\\llama-prism\\build\\bin\\llama-server.exe';
+if (!process.env.BONSAI_ROOT || !process.env.BONSAI_MODELS_ROOT || !process.env.BONSAI_LLAMA_PRISM_ROOT) {
+  throw new Error('set BONSAI_ROOT, BONSAI_MODELS_ROOT and BONSAI_LLAMA_PRISM_ROOT');
+}
+const B = process.env.BONSAI_ROOT;
+const D = process.env.BONSAI_MODELS_ROOT;
+const EXE = path.join(process.env.BONSAI_LLAMA_PRISM_ROOT, 'build', 'bin', 'llama-server.exe');
 const MODEL = 'Models\\Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0.gguf';
 const LOGS = path.join(B, 'results', 'stage4_fu', 'logs');
 fs.mkdirSync(LOGS, { recursive: true });
