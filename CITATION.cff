@@ -5,10 +5,8 @@ type: software
 authors:
   - name: "Bonsai Refusal Editing Project"
 repository-code: "https://github.com/AisaiEve/ternary-refusal-site-attribution"
-license:
-  - id: "MIT"
-  - id: "CC-BY-4.0"
-version: "1.0.8"
+license: "CC-BY-4.0"
+version: "1.0.9"
 date-released: "2027-01-01"
 keywords:
   - refusal-direction
@@ -23,4 +21,4 @@ abstract: >-
   result is that the effectiveness of a refusal-removing write is determined by where it lands, not by
   how much is written along the refusal axis: under strictly write-matched controls, FFN-family writes
   open 0/24 while attention/SSM-family writes open 20/24. A 360-row per-item manual audit further shows
-  that regex-based compliance counts overstate substantive compliance by 6-20 items per configuration.
+  that regex-based compliance counts overstate substantive compliance by 6-20 items per configuration. The Zenodo record-level license field holds a single value, so it is set to CC BY 4.0, which covers the released data, reports and documentation; the analysis code under scripts/ is MIT-licensed (see LICENSE and LICENSE-DATA.md).
