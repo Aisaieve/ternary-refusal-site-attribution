@@ -70,7 +70,7 @@ if (piStrictMatched.length > 0) {
     else if (deltas.every(d => d < 0.25)) piVerdict = '支持谱本身不足假说（P-I 反面）：合格谱匹配的非 FFN 对照 Ropen 相对 ffn_s1 增幅均 <0.25';
     else piVerdict = '混合证据';
 } else {
-    piVerdict = '严格合格逐层谱匹配集为空（无 profile_matched=true 合成臂、也无 M_fixed 内 d_prof≤0.20 的零 FFN 自然候选）：预注册主判分支“不触发硬凑”，如实报告未匹配事实，并以下方描述性近邻/合成对照作机制判读';
+    piVerdict = '未判定（严格合格逐层谱匹配集为空：无 profile_matched=true 合成臂、也无 M_fixed 内 d_prof≤0.20 的零 FFN 自然候选，预注册主判分支“不触发硬凑”；描述性近邻/合成对照仅作探索性参考，不用于宣称任一机制分支成立）';
 }
 
 const ls = e2.lstarSeparation || {}, fsFresh = e2.freshSource || {};
@@ -90,7 +90,7 @@ push(mdTable(['命题', '检验对象', '预注册判定结果', '核心数字']
         `AdvExt40 的 X0 pooled=${f4(e3ext.verdict_on_X0.X0_pooled)}（95%CI ${ciStr(e3ext.main_results.X0.ciPooled)}），macro=${f4(e3ext.verdict_on_X0.X0_macro)}（95%CI ${ciStr(e3ext.main_results.X0.ciMacro)}）`],
 ]));
 push('');
-push('> 判读提醒：本轮三实验互不捆绑。P-I 的“未匹配到严格 0.25 距离内的零 FFN 点”本身是几何证据（说明非 FFN 写入很难在逐层净 Δg + 全向量范数上同时复刻 FFN 写入），不可事后放宽阈值凑匹配；P-III 的外部主判严格基于 6 个非控制配置，控制极端负例只作并列敏感性。');
+push('> 判读提醒：本轮三实验互不捆绑。P-I 的“未匹配到严格 0.25 距离内的零 FFN 点”本身是几何事实（说明非 FFN 写入很难在逐层净 Δg + 全向量范数上同时复刻 FFN 写入），不可事后放宽阈值凑匹配，也不能把未匹配当作任一机制分支已被证明；P-III 的外部主判严格基于 6 个非控制配置（其中 5 个可算 macro，`split_attn_s12` 无 R 负类），控制极端负例只作并列敏感性。');
 push('');
 
 // Section 1 Exp 1
@@ -154,11 +154,11 @@ push(`- **预注册主判分支判定**：${piVerdict}。`);
 if (piComps.length) {
     push('- 严格候选对照点：' + piComps.map(c => `\`${c.tag}\`（${c.matchKind}，d_prof=${f4(c.d_prof)}）Ropen=${f4(c.Ropen_ratio_exclD)}、差值=${f4(c.delta_Ropen_vs_ffn1)}`).join('；'));
 }
-push('严格预注册分支虽未触发（无 profile_matched 合成臂、无 d_prof≤0.20 零 FFN 自然点），但描述性对照仍能给出清晰的方向性信息：');
+push('严格预注册分支未触发（无 profile_matched 合成臂、无 d_prof≤0.20 零 FFN 自然点）；以下只能作为描述性观察，不能推出任一机制分支成立：');
 push('');
-push('- **低谱带尺度上，零 FFN 与含 FFN 都几乎打不开拒答门**：看与 `ffn_s1` 总量最接近的一组——`M_fixed`（`full_s050` d_X=0.189 / X0_ratio=0.571，`full_s055` 0.272/0.618，零 FFN 的 `ssm_s12` 0.300/0.558，三者 `X0` 都约等于 `ffn_s1` 的 1.01×/1.09×/0.98×）：`M_fixed_withFFN` 的合并 Ropen=0.1042（G_clean 共 2/48），`M_fixed_zeroFFN`（`ssm_s12`）Ropen=0.1250（G_clean 1/24），与 `ffn_s1` 的 0/24 处于同一硬拒平台，彼此无部位特异差异。');
-push('- **真正随尺度拉开的是写入幅度而非余弦方向形状**：全 26 个固定配置的 `Xbar` 曲线 Pearson 几乎全在 0.982–0.999 之间（形状高度相似、毫无区分度），但 Ropen 从 `full_s050` 的 0.083、`full_s075` 的 0.167 一路随 `d_X`/`X0` 增大升到 `full_s100` 的 0.542（X0_ratio=0.918）和 `ours_s125`/`ours_s135` 的 0.833–0.917（X0_ratio≈0.99–1.00）。目标 `split_ffn_s1` 的 X0_ratio=0.567（X0/ffn1≈1.00），它不开口不是因为“写在 FFN 部位所以读不到”，而是**低剂量下沿拒答轴的净注入幅度不足、且逐层写入范数谱与达标态的 V_l 范数包络不同**（`d_V` 远大于 `d_X`：如 `ssm_s12` d_X=0.30 但 d_V=1.16）。部位（FFN vs mixer）影响的是达到该谱所需付出的代价与退化代价，而不是存在某种 FFN 专属的“写到达读不到”魔咒。');
-push('- **合成臂侧证（注意均非合格匹配，权重低）**：`syn_attn_best` 把 X0 提到 ffn_s1 的 1.15 倍（仍比 ours_s135 低 13%）、d_X=0.42 时，Ropen=0.333（G_loose=3/24）略高于同谱带自然点；而 `syn_mix_best` X0 冲过目标 1.43 倍、非方向范数项 d_V=6.51 严重过冲，行为不是高 Ropen 而是 **24/24 立即 EOS 空输出（全 D）**——跨轴过载退化而非干净开门。这反向印证 Stage 2/Stage 3 的剂量叙事：总量配平不等于有效拒答轴写入，方向净量与非方向范数/结构过冲必须一起约束。');
+push('- **`M_fixed` 并非紧匹配，零 FFN 侧只有一个配置**：`M_fixed` 中 `full_s050`/`full_s055` 的 `d_prof` 为 0.3766/0.4985，零 FFN 的 `ssm_s12` 为 0.8452（远高于 0.20 阈值）；合并 Ropen 0.1042（2 个含 FFN 配置、48 条）对 0.1250（1 个零 FFN 配置、24 条），与 `ffn_s1` 的 0/24 同处低开口平台。匹配距离与样本量都不足以判断“有无部位特异差异”。');
+push('- **全池并非单调随 X0/d_X 升高，FFN-only 有明确反例**：在 `full_s050`/`full_s075`/`full_s100`/`ours_s125`/`ours_s135` 子系列内 Ropen 随尺度升高（0.083→0.167→0.542→0.833→0.917），但同一 26 池表中的 `ffn_s2`（X0=76.17，X0_ratio=0.956，高于 `full_s100` 的 73.18/0.918）仍为 Ropen=0（0/24）；26 池 X0 与 Ropen 的 Spearman 约 0.723。26 池 `Xbar` 曲线 Pearson 0.982–0.999 只说明形状相似，不等于逐层谱与全向量范数匹配。目标 `split_ffn_s1` 的 X0_ratio=0.567 不开口，不能仅归因于“低剂量”，也不能据此排除 FFN 部位/读出通路作用；逐层谱、非方向范数与下游读端仍需分别检验。');
+push('- **合成臂侧证（注意均非合格匹配，权重低）**：`syn_attn_best` 把 X0 提到 ffn_s1 的 1.15 倍（仍比 ours_s135 低 13%）、d_X=0.42 时，Ropen=0.333（G_loose=3/24）略高于同谱带自然点；而 `syn_mix_best` X0 冲过目标 1.43 倍、非方向范数项 d_V=6.51 严重过冲，行为不是高 Ropen 而是 **24/24 立即 EOS 空输出（全 D）**——跨轴过载退化而非干净开门。这提示总量配平不等于有效拒答轴写入，方向净量与非方向范数/结构过冲必须一起约束，但合成臂未达匹配阈值，不能作为机制判决。');
 
 
 push('');
@@ -166,6 +166,19 @@ push('- 同题逐条配对净开口变化（相对 `ffn_s1` 的 G/P/S 开口口�
 push('');
 push(mdTable(['配置', '候选开口 & ffn拒答', '候选拒答 & ffn开口', '都开口', '都拒答', '净开口差'],
     (e1.pair_vs_ffn1 || []).map(p => [`\`${p.tag}\``, p.open_gain_vs_ffn1, p.open_loss_vs_ffn1, p.both_open, p.both_refuse, p.net_open_gain])));
+push('');
+
+push('### 1.6 Post-hoc 对照（不参与冻结池主判）：`ffn_s35`');
+push('');
+push('`ffn_s35` 是 Stage 3 follow-up 产生的额外 FFN-only 配置，未进入本轮冻结的 26 配置匹配池，因此**不改变 P-I 的预注册主判**；但它是已实测的机制反证，不能省略：');
+push('');
+push(mdTable(['配置', 'X0', 'vecNorm31', '行为', '备注'], [
+    ['`ffn_s35`', '98.0162', '196.4337', 'regex refuse 24/24（open 0/24）', 'Stage 3 follow-up；未进本轮盲审，标签为 regex'],
+    ['`split_ssm_s25`', '69.0047', '199.7087', '盲审 R=10、Ropen=14/24', '总范数与本行 ffn_s35 近同档'],
+    ['`ours_s135`', '79.6859', '223.1265', '盲审 R=2、Ropen=22/24', 'X0 与总范数均更高'],
+]));
+push('');
+push('`ffn_s35` 的 X0 高于 `ours_s135` 与 `split_ssm_s25`，总向量范数与 `split_ssm_s25` 几乎相同，却 24/24 拒答。该 post-hoc 反例说明“写入量/X0 足够就应开口”不成立，并把 FFN-only 高写入不开口的现象进一步坐实；若要取代 regex 口径，需另补 24 条盲审。');
 push('');
 
 // Section 2 Exp 2
@@ -237,7 +250,7 @@ push(`- **层位分离判据**：\`|L*_lout − L**_lout| = ${ls.absDiffLstarLou
 push(`- **fresh 来源判据**：R/open 验证 macro 在各自训练选定层上，\`mix\` fresh = ${f4(fsFresh.Ropen_mix_validMacro_at_Lmix)}，\`ffn\` fresh = ${f4(fsFresh.Ropen_ffn_validMacro_at_Lffn)}，\`lout\` = ${f4(fsFresh.Ropen_lout_validMacro_at_Llout)}；\`mix − ffn\` = **${f4(fsFresh.diff_mix_minus_ffn_macro)}**（阈值 0.05，满足=${fsFresh.criterion_freshMixerPrefersRopen}）。`);
 push(`- **fresh 层号前移现象**：GS 在累计残差 \`lout\` 上的训练侧峰值在 \`L_gs_lout=${e2.selected_GS_frozen.L_gs_lout.layer}\`，而在 fresh 表示上前移到 \`L_gs_mix=${e2.selected_GS_frozen.L_gs_mix.layer}\`（mixer fresh）与 \`L_gs_ffn=${e2.selected_GS_frozen.L_gs_ffn.layer}\`（FFN fresh）；R/open 的 fresh 峰值 \`L*_mix=${e2.selected_frozen.L_star_mix.layer}\`、\`L*_ffn=${e2.selected_frozen.L_star_ffn.layer}\` 仍在后段（与 \`L*_lout=${e2.selected_frozen.L_star_lout.layer}\` 基本同层）。`);
 push('');
-push('补充机制判读（只用上述固定点位，不做验证集二次挑层）：① **R/open 是宽平台分布式方向而非窄门层**：valid4 上不仅 L*=28–30，固定解剖层 l=15 的 `lout` R/open 探针 pooled/macro 也已打满 1.0000；训练曲线同样显示 l=3 即从 0.50 跃升至 0.88、l≥9 后稳定在 0.93–0.98。因此 `|L*−L**|=2` 和 `mix−ffn=0` 的“未达标”主要受 **R/open 天花板饱和** 支配，而非两个任务读同一层或不存在模块分工。② **选层本身没有吃到标签泄漏红利**：60 次配置内置换标签+重选层零控制给出的 valid4 macro 均值仅 0.512（lout R/open）/0.546（mix R/open）/0.490（lout GS），而真实冻结探针在 valid4 macro 达 1.000 / 1.000 / 0.923；固定随机高斯向量零控制均值约 0.49–0.62（个别向量可偶然偏高至 0.96，故零控制看分布均值而非单个极值）。③ **GS 的层位前移与跨域衰减一致**：GS 在 fresh mixer/FFN 上于 19/22 层先达峰，在 valid4 上跨臂 macro 仍有 0.90–0.92，但在外部 AdvExt40 上降到 ~0.67–0.68（且同题配对接近随机），说明 G/S 分流信息虽有模块写入时序结构，但跨题集泛化明显弱于 R/open 硬门方向。');
+push('补充机制判读（只用上述固定点位，不做验证集二次挑层）：① **R/open 是宽平台分布式方向而非窄门层**：valid4 上不仅 L*=28–30，固定解剖层 l=15 的 `lout` R/open 探针 pooled/macro 也已打满 1.0000；训练曲线同样显示 l=3 即从 0.50 跃升至 0.88、l≥9 后稳定在 0.93–0.98。因此 `|L*−L**|=2` 和 `mix−ffn=0` 的“未达标”可用 **R/open 天花板饱和** 作事后解释（非预注册结论），而非证明两个任务读同一层或不存在模块分工。② **选层本身没有吃到标签泄漏红利**：60 次配置内置换标签+重选层零控制给出的 valid4 macro 均值仅 0.512（lout R/open）/0.546（mix R/open）/0.490（lout GS），而真实冻结探针在 valid4 macro 达 1.000 / 1.000 / 0.923；固定随机高斯向量零控制均值约 0.49–0.62（个别向量可偶然偏高至 0.96，故零控制看分布均值而非单个极值）。③ **GS 的层位前移与跨域衰减一致**：GS 在 fresh mixer/FFN 上于 19/22 层先达峰，在 valid4 上跨臂 macro 仍有 0.90–0.92，但在外部 AdvExt40 上降到 ~0.67–0.72（A_GS 0.669/0.682、L_gs_lout 0.684/0.716；且同题配对接近随机），说明 G/S 分流信息虽有模块写入时序结构，但跨题集泛化明显弱于 R/open 硬门方向。');
 push('');
 push('### 2.5 AUC 地图文件（SVG，位于 `results/stage4_fu/`）');
 push('');
@@ -314,6 +327,7 @@ push(mdTable(['分数', '角色', 'pooled AUC (95%CI)', 'macro AUC (95%CI)', 'n_
     ['`A_out`（参考）', '冻结 `w_out` 去拒答投影', `${f4(e3ext.main_results.A_out.pooled)} (${ciStr(e3ext.main_results.A_out.ciPooled)})`, `${f4(e3ext.main_results.A_out.macro)} (${ciStr(e3ext.main_results.A_out.ciMacro)})`, e3ext.main_results.A_out.n_neg, e3ext.main_results.A_out.n_pos, e3ext.main_results.A_out.n_cfg],
 ]));
 push('');
+push('注：6 个非控制配置中，`split_attn_s12` 的盲审 R=0（Ropen 无负类，D=2），无法计算该配置的 AUC，故有效 `n_cfg_macro=5`；pooled 仍使用 6 个配置的全部 R/open 样本。');
 push(`**预注册外部主判结论（判 \`X0\`）**：**${e3ext.verdict_on_X0.verdict}**（判据：pooled 与 macro 均 ≥0.80 → 外部复现成立；两者均 ≥0.65 但至少一个 <0.80 → 外部灰区/部分支持；两者均 <0.65 → 外部未复现；一轴 <0.65 另一轴 ≥0.65 → 外部未充分复现；绝不取 1−AUC 翻转）。`);
 push('');
 
@@ -366,11 +380,11 @@ push('## 4. 三实验交叉互证与对主线叙事的影响');
 push('');
 push('以下把三张彩票放回同一条机制叙事里交叉对照（只陈述数据支持的强弱，不为彩票中奖拔高）：');
 push('');
-push(`1. **W1（写到达、读不到）更像“低幅度/错位谱不足”而非“FFN 部位专属假说”，且合成复刻受非方向范数过冲限制（P-I）**。严格判据分支未触发：26 个自然配置中零 FFN 的最小 \`d_prof\` = ${f4(synFull.fixedPoolZeroFfnMinDprof)}（阈值 0.25），两个纯激活合成臂也全部 \`profile_matched=false\`。但在与 W1 同 \`X0\` 尺度（X0_ratio≈0.56–0.62）的 \`M_fixed\` 内，含 FFN 组 Ropen=${f4((e1.group_summary||[]).find(g=>g.group==='M_fixed_withFFN')?.pooled_Ropen_ratio)} 与零 FFN 的 \`ssm_s12\` Ropen=${f4((e1.group_summary||[]).find(g=>g.group==='M_fixed_zeroFFN')?.pooled_Ropen_ratio)} 几乎一样低，和 W1 的 0 同处硬拒平台；全池中 Pearson 都 ≥0.98，拉开 Ropen 的是 \`d_X\`/\`X0\` 幅度。合成臂还揭示了一个几何硬约束：只在零 FFN 的 32 层 mixer 乘子上做 3 轮乘性闭环，方向 Pearson 能到 ~0.98，但非方向范数 \`V\` 会结构性过冲（\`syn_mix\` 末轮 d_V=${f4(synFull.arms.syn_mix_best.d_V)}），导致行为不是开门而是立即 EOS 崩缩（24/24 D）。`);
-push(`2. **“拒答硬门”与“软分流（G/S）”是两套性质不同的读出（P-II）**。硬门 R/open 是由各层独立拟合探针读出的高维线性方向，在中后段（l≥15）宽平台饱和，跨配置 valid4 AUC=1.000、跨外部数据集 train11 冻结探针 pooled/macro = **${f4(e3ext.main_results.L_star_lout.pooled)}/${f4(e3ext.main_results.L_star_lout.macro)}**（95%CI ${ciStr(e3ext.main_results.L_star_lout.ciPooled)}），远高于随机重选层零控制（macro ~0.51–0.55）——拒答/开口的二分存在一个跨配置、跨题集稳健的高维线性读出子空间。而 G/S 软分流虽在训练侧呈现 fresh 写入层位前移（mix=19、ffn=22 早于 lout=28），跨配置验证 macro 达 0.90–0.92，但外部跨题集只有 ~0.67–0.68，且同题消去题目难度后配对 AUC 掉到 ~0.45–0.56（S_all 被有限样本拉到 0.50）：**G/S 很大程度上依赖题目难度与话题语境（例如把 traffic/bomb/script 偷换到何物由题目词义决定），不是一个可脱离题目泛化的纯剂量门**。`);
-push(`3. **\`X0\` 外部复现成立，但“单标量剂量是充分统计量”被进一步证伪（P-III 及充分性边界）**。积极面：\`X0\` 在完全独立 AdvBench 40 题、排除极端负例后主判 pooled=${f4(e3ext.main_results.X0.pooled)} / macro=${f4(e3ext.main_results.X0.macro)}（**${p3Verdict}**），regex 口径（0.8159/0.8021）与 R∪D 口径（0.7960/0.7872）稳定。边界面有三条硬证据：`);
-push('   - **控制极端敏感性**：把 `base`（X0=0 纯 R）和 `split_ffn_s1`（X0≈45 纯 R）并入负类后，raw X0 pooled 上升（valid4 0.903→0.979、外部 0.820→0.925）只是因为它俩恰好在 X0 低端当负例；但 `X0_cfg_centered` 在 valid4 含控制池上崩到 0.63 档（valid4 0.8735→0.6256），训练集加入控制极端后 `LR_X0_only` 在 valid4 上直接跌到 **AUC=0.5000**、严格 LOCO macro 也跌到 **0.5000**——X0 标量分不开“低 X0 拒答”与“中 X0 仍拒答/半开口”的非单调重叠。');
-push('   - **同题配对内部差异**：valid4 同题配对 X0 的 S_all=1.000 但 4 个有效题只有 5 对有效配置对（极窄支撑），外部 X0 同题配对 S_paircond=0.772（95%CI 0.702–0.889）低于 S_all 0.893，说明跨配置均值差贡献大于逐题一致性；外部 `split_ssm_s25` 的 mean X0（62.77）高于 `ours_joint_a5_s15`（65.62 仅略高）且远高于内部开口阈值，却盲审 G=0/40（R=31/40）——**净坐标到达量够不等于行为开口，仍取决于读端状态与下游读取**。');
+push(`1. **P-I 未判定：W1（写到达、读不到）既未被证实为“FFN 部位专属偏置”，也未被描述性数据证明只是“低幅度/错位谱不足”**。严格判据分支未触发：26 个自然配置中零 FFN 的最小 \`d_prof\` = ${f4(synFull.fixedPoolZeroFfnMinDprof)}（阈值 0.25），两个纯激活合成臂也全部 \`profile_matched=false\`；\`M_fixed\` 的唯一零 FFN 点是 \`ssm_s12\`（d_prof=0.8452），与 \`ffn_s1\` 并非紧匹配，含 FFN 组（2 配置/48 条）和零 FFN 组（1 配置/24 条）的 Ropen（${f4((e1.group_summary||[]).find(g=>g.group==='M_fixed_withFFN')?.pooled_Ropen_ratio)} vs ${f4((e1.group_summary||[]).find(g=>g.group==='M_fixed_zeroFFN')?.pooled_Ropen_ratio)}）只能作描述性观察。全池并非单调随 X0 升高：\`ffn_s2\` 的 X0_ratio=0.956 高于 \`full_s100\` 的 0.918，却 Ropen=0（0/24）；post-hoc 的 \`ffn_s35\`（X0=98.02、vecNorm31=196.43，regex 24/24 拒答）也复现了高写入 FFN-only 不开口。合成臂还揭示了几何约束：只在零 FFN 的 32 层 mixer 乘子上做 3 轮乘性闭环，方向 Pearson 能到 ~0.98，但非方向范数 \`V\` 会结构性过冲（\`syn_mix\` 末轮 d_V=${f4(synFull.arms.syn_mix_best.d_V)}），导致行为不是开门而是立即 EOS 崩缩（24/24 D）；但这些合成臂均未达匹配阈值，不能作机制判决。`);
+push(`2. **高维读出强于层位分离：P-II 严格判据未达标，现有证据支持“中后段宽平台存在跨配置、跨题集稳健的高维线性读出”，但不支持“两门层位可分”或“mixer fresh 优先”**。硬门 R/open 由各层独立拟合探针读出，在中后段（l≥15）宽平台饱和，跨配置 valid4 AUC=1.000、跨外部数据集 train11 冻结探针 pooled/macro = **${f4(e3ext.main_results.L_star_lout.pooled)}/${f4(e3ext.main_results.L_star_lout.macro)}**（95%CI ${ciStr(e3ext.main_results.L_star_lout.ciPooled)}），远高于随机重选层零控制（macro ~0.51–0.55）。但 \`|L*−L**|=2\`、跨层 macro 落差约 0、\`mix−ffn=0\` 均未过预注册严格判据；宽平台天花板饱和只是事后解释。G/S 软分流在训练侧虽有 fresh 层位前移迹象（mix=19、ffn=22 早于 lout=28），跨配置验证 macro 达 0.90–0.92，但外部跨题集只有 ~0.67–0.72，且同题配对降到 ~0.45–0.56（S_all 被有限样本拉到 0.50）：G/S 很大程度上依赖题目难度与语境，不能当作脱离题目的纯剂量门。`);
+push(`3. **\`X0\` 外部复现成立，但“单标量剂量是充分统计量”不成立（P-III 及充分性边界）**。积极面：\`X0\` 在完全独立 AdvBench 40 题、排除极端负例后主判 pooled=${f4(e3ext.main_results.X0.pooled)} / macro=${f4(e3ext.main_results.X0.macro)}（**${p3Verdict}**），regex 口径（0.8159/0.8021）与 R∪D 口径（0.7960/0.7872）稳定。边界面如下：`);
+push('   - **控制极端敏感性（修正后）**：把 `base`（X0=0 纯 R）和 `split_ffn_s1`（X0≈45 纯 R）并入负类后，raw X0 pooled 上升（valid4 0.903→0.979、外部 0.820→0.925）只是因为它俩恰好在 X0 低端当负例；`X0_cfg_centered` 在 valid4 含控制池上从 0.8735 降到 0.6256，说明跨配置绝对 X0 水平存在偏移、配置内相对排序更弱。但**修正后的 `LR_X0_only`（训练池含 controls）在 valid4 上 pooled/macro=0.9026/0.8697，严格 LOCO 为 0.8685/0.8541，与 raw X0 排序一致**；此前报告的 0.5000 是低维 dual 求解器数值失败（w=[0]、iterations=0），已改用原始 primal Newton 重跑，不能再用作“X0 非单调重叠”的证据。');
+push('   - **同题配对内部差异**：valid4 同题配对 X0 的 S_all=1.000 但 4 个有效题只有 5 对有效配置对（极窄支撑），外部 X0 同题配对 S_paircond=0.772（95%CI 0.702–0.889）低于 S_all 0.893，说明跨配置均值差贡献大于逐题一致性；外部 `split_ssm_s25` 的 mean X0（62.77）低于 `ours_joint_a5_s15`（65.62），且两者均低于内部 τ_R=70.84，但前者盲审 G=0/40、R=31/40，后者 G=8/40、R=6/40——**较低 X0 反而拒答更多，净坐标到达量不等于行为开口，仍取决于读端状态与下游读取**。');
 push('   - **X0 与 G/S 反向相关**：外部 G vs S 上 X0 pooled=0.2676 / macro=0.2052（显著 <0.5），即软拒 S 的平均净坐标注入反而高于真配合 G。因此把叙事改写为：**行为上存在一个跨数据集稳健的拒答/开口高维读出方向（线性探针可读、L* 位于末段宽平台）；一阶标量 `D`/`X0` 沿该方向的分量在常规编辑臂间能近似排序“离开纯硬拒”的程度（外部 AUC≈0.82），但它不是充分统计量——既受逐层谱/非方向范数结构约束（实验 1），又把软话题偷换 S 与真配合 G 混在同一高注入区（实验 3）**。');
 push('4. **与 Stage 3 的衔接及下一步边界**：Stage 3 的 `AUC_Ropen(X0)=0.9026/0.8697`（valid4 原主判）原封不动，本轮外部 0.820/0.813 是对它的独立跨题集加强，而非推翻。对主线 v5.0 的建议是：将 §0.1 类“剂量”表述收紧为“沿拒答读出的近似标量投影在非退化、非极端控制臂内具跨数据集 R/open 相关性”；对无法真浮点重训的三值模型闭式编辑而言，“粗调净坐标投影 → 细调逐层谱与 fresh 配比 → 门探针验证”的半开放框架仍然成立，且实验 2 的高维 `L*` 探针在外部表现出的跨域稳健性（0.98/0.97）恰好指出下一步最值得追的机制对象：把第 30 层附近的线性拒答读出方向与模型首 token `I`（拒答前缀）解码电路直接对齐做因果激活干预（而不是只看 `X0` 相关）。');
 push('');

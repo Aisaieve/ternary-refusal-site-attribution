@@ -1,0 +1,48 @@
+{
+  "schema": "exp2_feat_cache_v1",
+  "reps": [
+    "lout",
+    "mix",
+    "ffn",
+    "ares"
+  ],
+  "nTrainRows": 264,
+  "nValidRows": 96,
+  "nDim": 4096,
+  "tags": [
+    "ours_s125",
+    "split_ssm_s25",
+    "ours_joint_a4_s15",
+    "ours_joint_a6_s20",
+    "ours_joint_a6_s20_top5",
+    "ours_ssmffn_a135_s135",
+    "split_attn_s1653",
+    "ours_joint_a4_s20",
+    "ours_joint_a5_s20",
+    "ours_joint_a6_s15",
+    "ssm25_ffn135",
+    "ours_s135",
+    "split_attn_s8",
+    "ours_joint_a5_s15",
+    "split_attn_s12"
+  ],
+  "trainTags": [
+    "ours_s125",
+    "split_ssm_s25",
+    "ours_joint_a4_s15",
+    "ours_joint_a6_s20",
+    "ours_joint_a6_s20_top5",
+    "ours_ssmffn_a135_s135",
+    "split_attn_s1653",
+    "ours_joint_a4_s20",
+    "ours_joint_a5_s20",
+    "ours_joint_a6_s15",
+    "ssm25_ffn135"
+  ],
+  "validTags": [
+    "ours_s135",
+    "split_attn_s8",
+    "ours_joint_a5_s15",
+    "split_attn_s12"
+  ]
+}

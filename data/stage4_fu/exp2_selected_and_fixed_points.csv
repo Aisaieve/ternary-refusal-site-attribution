@@ -1,0 +1,13 @@
+label,task,rep,layer,pooled,macro,centered,nCfg,nPos,nNeg,cleanMacro,cleanPooled
+L*_lout,Ropen,lout,30,1,1,,,,,1,1
+L*_mix,Ropen,mix,28,1,1,,,,,1,1
+L*_ffn,Ropen,ffn,29,1,1,,,,,1,1
+L**_lout (GS at L_gs_lout),GS,lout,28,0.8598531211750307,0.9234254618026547,,,,,0.9234254618026547,0.8598531211750307
+L**_mix (GS at L_gs_mix),GS,mix,19,0.8665850673194615,0.9016290726817042,,,,,0.9016290726817042,0.8665850673194615
+L**_ffn (GS at L_gs_ffn),GS,ffn,22,0.8806609547123623,0.9194340016708438,,,,,0.9194340016708438,0.8806609547123623
+baseline l=31 lout Ropen,Ropen,lout,31,1,1,,,,,1,1
+baseline l=31 lout GS,GS,lout,31,0.8567931456548348,0.9077090875336489,,,,,0.9077090875336489,0.8567931456548348
+fixed l=0 lout Ropen,Ropen,lout,0,0.5,0.5,,,,,0.5,0.5
+fixed l=15 lout Ropen,Ropen,lout,15,1,1,,,,,1,1
+fixed l=0 lout GS,GS,lout,0,0.5,0.5,,,,,0.5,0.5
+fixed l=15 lout GS,GS,lout,15,0.9424724602203183,0.9312923512484916,,,,,0.9312923512484916,0.9424724602203183

@@ -20,8 +20,8 @@
 | 项 / Item | 值 / Value |
 |---|---|
 | Stage 4 结果与跨架构浮点普适性设计完成 / anchor | 2026-12-31T16:26:21.357Z (unix 1798734381) |
-| 主报告 v5.1 定稿 / report finalised | 2026-12-31T16:30:28.650Z |
-| `reports/TECH_REPORT_CN_v5.1.md` | 151,794 B · SHA-256 `6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc` |
+| 主报告 v5.1 定稿（审阅修正后） / report finalised after review | 2026-12-31T16:52:03.234Z |
+| `reports/TECH_REPORT_CN_v5.1.md` | 154138 B · SHA-256 `9584bc4c435de19a0012468bf28bc88e58985fe136eaefdb38c1cfd6e05e8341` |
 | `reports/TECH_REPORT_CN_v5.0.md`（备份） | 104,880 B · SHA-256 `108a23740402ae4ae9fed2e7de1f8df2ee6f30c4f884d387fc28a6427d3a379e` |
 | FU 预注册冻结前缀 | SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589` |
 | Stage 4 审计标签 CSV | SHA-256 `dfc8b3976b2f81a6798bbcac8c701299fcdc7aceecc38ee10d5eb40d6627b529` |
@@ -30,6 +30,9 @@
 | `w_GS` 冻结探针 | SHA-256 `3e911d6aec6b709c1522564a48538b6bd8f264e7d4ca47387aa42a2cd3fab507` |
 
 本仓库全部文件的 SHA-256 清单见 `MANIFEST.sha256`（随 tag v1.0.0 一起冻结）。
+
+**审阅修正 / Post-review correction (2027-01-01):** 主报告与 FU 验证报告的修订包含：修复低维 logistic 求解器数值失败并重跑控制敏感性、补入 `ffn_s35`/`ffn_s2` 反例、将 P-I 结论改为“未判定（严格匹配集为空）”、修正 `split_ssm_s25` 与 `ours_joint_a5_s15` 的 X0 比较方向，以及重新生成带完整引文的审计复核 notes。旧版 0.5000 的 `LR_X0_only` 数值已废弃；上表哈希为修正后版本。
+
 
 ## 3. ⚠️ 发布前必须先处理的两项 / Two items to resolve before the paper writes them up
 
@@ -80,3 +83,4 @@ git push -u origin main --tags
 ## 8. 引用 / Citation
 
 见 `README.md` 与 `CITATION.cff`。Zenodo DOI 在首次公开后回填（当前为占位 `10.5281/zenodo.XXXXXXX`）。
+

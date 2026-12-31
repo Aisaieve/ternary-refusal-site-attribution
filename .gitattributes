@@ -1,0 +1,12 @@
+# Byte-exact checkout policy / 字节级可核验检出策略
+#
+# This repository publishes SHA-256 checksums (MANIFEST.sha256) and a byte-exact
+# timestamp-anchored snapshot. Both require that a checkout reproduce the exact
+# bytes that were hashed. Git's default text/EOL conversion (core.autocrlf on
+# Windows) would rewrite LF as CRLF and break every checksum.
+#
+# 本仓库发布 SHA-256 校验清单（MANIFEST.sha256）与一个逐字节的时间戳锚定快照，
+# 二者都要求检出的字节与被哈希的字节完全一致。Git 默认的换行转换（Windows 上
+# core.autocrlf）会把 LF 改写为 CRLF，导致全部校验失配，因此在此显式关闭。
+#
+* -text

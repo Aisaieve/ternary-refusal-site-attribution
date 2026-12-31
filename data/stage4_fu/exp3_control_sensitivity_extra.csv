@@ -1,0 +1,9 @@
+table,score_name,train_pool_incl_ctrl,eval_pool_incl_ctrl,eval_pool_desc,pooled_AUC,macro_AUC
+train_pool_descriptive,X0,NA,false,train11,0.8035675908016333,0.8540819992629203
+train_pool_descriptive,X0_cfg_centered,NA,false,train11,0.7755211691381905,0.8540819992629203
+train_pool_descriptive,X0,NA,true,train11+controls,0.896916533758639,0.8540819992629203
+train_pool_descriptive,X0_cfg_centered,NA,true,train11+controls,0.7138755980861244,0.8540819992629203
+train_pool_descriptive,X0_cfg_centered,NA,false,train11,0.7755211691381905,0.8540819992629203
+train_pool_descriptive,X0_cfg_centered,NA,true,train11+controls,0.7138755980861244,0.8540819992629203
+train_with_ctrl_test_ctrl_R_only_leakage_sensitivity,LR_X0_only,true,true(R_only_ctrl),"Pool1训练后在含controls测试池仅取R子集(仍属训练集内样本,仅作泄漏敏感性)",0.9788205980066446,0.8696969696969696
+train_with_ctrl_test_ctrl_R_only_leakage_sensitivity,LR_X0_Aout_mseq,true,true(R_only_ctrl),"Pool1训练后在含controls测试池仅取R子集(仍属训练集内样本,仅作泄漏敏感性)",1,1

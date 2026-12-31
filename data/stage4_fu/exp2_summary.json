@@ -1,0 +1,836 @@
+{
+  "schema": "exp2_summary_v1",
+  "generated_at": "2026-12-31T15:42:30.239Z",
+  "elapsed_sec": 2353.5,
+  "selected_layers_file_sha256": "8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12",
+  "selected_frozen": {
+    "L_star_lout": {
+      "layer": 30,
+      "macro": 0.982576376170126,
+      "pooled": 0.9707715452396304,
+      "tieShortlistSize": 3
+    },
+    "L_star_mix": {
+      "layer": 28,
+      "macro": 0.9847861975986977,
+      "pooled": 0.9762518805071997,
+      "tieShortlistSize": 3
+    },
+    "L_star_ffn": {
+      "layer": 29,
+      "macro": 0.9823907805157805,
+      "pooled": 0.9679776488287126,
+      "tieShortlistSize": 4
+    }
+  },
+  "selected_GS_frozen": {
+    "L_gs_lout": {
+      "layer": 28,
+      "macro": 0.946613109113109,
+      "pooled": 0.9221724524076148,
+      "tieShortlistSize": 3
+    },
+    "L_gs_mix": {
+      "layer": 19,
+      "macro": 0.9491980241980241,
+      "pooled": 0.922060470324748,
+      "tieShortlistSize": 1
+    },
+    "L_gs_ffn": {
+      "layer": 22,
+      "macro": 0.95494227994228,
+      "pooled": 0.9374020156774916,
+      "tieShortlistSize": 1
+    }
+  },
+  "point_table_with_CI": [
+    {
+      "label": "L*_lout",
+      "task": "Ropen",
+      "rep": "lout",
+      "layer": 30,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "label": "L*_mix",
+      "task": "Ropen",
+      "rep": "mix",
+      "layer": 28,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "label": "L*_ffn",
+      "task": "Ropen",
+      "rep": "ffn",
+      "layer": 29,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "label": "L**_lout (GS at L_gs_lout)",
+      "task": "GS",
+      "rep": "lout",
+      "layer": 28,
+      "pooled": 0.8598531211750307,
+      "macro": 0.9234254618026547,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7708845208845209,
+        "hi": 0.9322344322344323,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8343434343434344,
+        "hi": 0.9874338624338624,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9234254618026547,
+      "cleanPooled": 0.8598531211750307
+    },
+    {
+      "label": "L**_mix (GS at L_gs_mix)",
+      "task": "GS",
+      "rep": "mix",
+      "layer": 19,
+      "pooled": 0.8665850673194615,
+      "macro": 0.9016290726817042,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7835365853658537,
+        "hi": 0.9365079365079365,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.805812324929972,
+        "hi": 0.9849594849594849,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9016290726817042,
+      "cleanPooled": 0.8665850673194615
+    },
+    {
+      "label": "L**_ffn (GS at L_gs_ffn)",
+      "task": "GS",
+      "rep": "ffn",
+      "layer": 22,
+      "pooled": 0.8806609547123623,
+      "macro": 0.9194340016708438,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7913043478260869,
+        "hi": 0.9479804161566707,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8480462519936203,
+        "hi": 0.9749529456051196,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9194340016708438,
+      "cleanPooled": 0.8806609547123623
+    },
+    {
+      "label": "baseline l=31 lout Ropen",
+      "task": "Ropen",
+      "rep": "lout",
+      "layer": 31,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "label": "baseline l=31 lout GS",
+      "task": "GS",
+      "rep": "lout",
+      "layer": 31,
+      "pooled": 0.8567931456548348,
+      "macro": 0.9077090875336489,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7615853658536585,
+        "hi": 0.9324324324324325,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8244883040935672,
+        "hi": 0.9761904761904762,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9077090875336489,
+      "cleanPooled": 0.8567931456548348
+    },
+    {
+      "label": "fixed l=0 lout Ropen",
+      "task": "Ropen",
+      "rep": "lout",
+      "layer": 0,
+      "pooled": 0.5,
+      "macro": 0.5,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 0.5,
+        "hi": 0.5,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.5,
+        "hi": 0.5,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.5,
+      "cleanPooled": 0.5
+    },
+    {
+      "label": "fixed l=15 lout Ropen",
+      "task": "Ropen",
+      "rep": "lout",
+      "layer": 15,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "label": "fixed l=0 lout GS",
+      "task": "GS",
+      "rep": "lout",
+      "layer": 0,
+      "pooled": 0.5,
+      "macro": 0.5,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.5,
+        "hi": 0.5,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.5,
+        "hi": 0.5,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.5,
+      "cleanPooled": 0.5
+    },
+    {
+      "label": "fixed l=15 lout GS",
+      "task": "GS",
+      "rep": "lout",
+      "layer": 15,
+      "pooled": 0.9424724602203183,
+      "macro": 0.9312923512484916,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.8751529987760098,
+        "hi": 0.9884146341463415,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8423763736263735,
+        "hi": 0.9898538961038961,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9312923512484916,
+      "cleanPooled": 0.9424724602203183
+    }
+  ],
+  "selected_points_full_CI": [
+    {
+      "name": "L*_lout",
+      "layer": 30,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "name": "L*_mix",
+      "layer": 28,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "name": "L*_ffn",
+      "layer": 29,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "name": "L**_lout",
+      "layer": 28,
+      "pooled": 0.8598531211750307,
+      "macro": 0.9234254618026547,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7708845208845209,
+        "hi": 0.9322344322344323,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8343434343434344,
+        "hi": 0.9874338624338624,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9234254618026547,
+      "cleanPooled": 0.8598531211750307
+    },
+    {
+      "name": "L**_mix",
+      "layer": 19,
+      "pooled": 0.8665850673194615,
+      "macro": 0.9016290726817042,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7835365853658537,
+        "hi": 0.9365079365079365,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.805812324929972,
+        "hi": 0.9849594849594849,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9016290726817042,
+      "cleanPooled": 0.8665850673194615
+    },
+    {
+      "name": "L**_ffn",
+      "layer": 22,
+      "pooled": 0.8806609547123623,
+      "macro": 0.9194340016708438,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7913043478260869,
+        "hi": 0.9479804161566707,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8480462519936203,
+        "hi": 0.9749529456051196,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9194340016708438,
+      "cleanPooled": 0.8806609547123623
+    },
+    {
+      "name": "baseline l=31 lout Ropen",
+      "layer": 31,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    {
+      "name": "baseline l=31 lout GS",
+      "layer": 31,
+      "pooled": 0.8567931456548348,
+      "macro": 0.9077090875336489,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7615853658536585,
+        "hi": 0.9324324324324325,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8244883040935672,
+        "hi": 0.9761904761904762,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9077090875336489,
+      "cleanPooled": 0.8567931456548348
+    }
+  ],
+  "lstarSeparation": {
+    "absDiffLstarLoutLgs": 2,
+    "dropRopenMacroAtOtherLayer": 0,
+    "dropGsMacroAtOtherLayer": 0.00462962962962965,
+    "criterion_layerSeparation_bothDropsGe005": false,
+    "criterion_eitherDropGe005": false
+  },
+  "freshSource": {
+    "Ropen_mix_validMacro_at_Lmix": 1,
+    "Ropen_ffn_validMacro_at_Lffn": 1,
+    "Ropen_lout_validMacro_at_Llout": 1,
+    "diff_mix_minus_ffn_macro": 0,
+    "diff_mix_minus_ffn_pooled": 0,
+    "criterion_freshMixerPrefersRopen": false
+  },
+  "permutation_null_summary": [
+    {
+      "task": "Ropen",
+      "rep": "lout",
+      "nReps": 20,
+      "validPooled": {
+        "n": 20,
+        "mean": 0.5898333333333333,
+        "median": 0.5713333333333334,
+        "q025": 0.42866666666666664,
+        "q975": 0.7506666666666667,
+        "min": 0.42866666666666664,
+        "max": 0.7506666666666667
+      },
+      "validMacro": {
+        "n": 20,
+        "mean": 0.5124845679012345,
+        "median": 0.5050705467372134,
+        "q025": 0.2899029982363316,
+        "q975": 0.6992504409171075,
+        "min": 0.2899029982363316,
+        "max": 0.6992504409171075
+      },
+      "locoMacroNull": {
+        "n": 20,
+        "mean": 0.6114117822053677,
+        "median": 0.6251633792012082,
+        "q025": 0.5,
+        "q975": 0.6985976864266338,
+        "min": 0.5,
+        "max": 0.6985976864266338
+      },
+      "chosenLayerCounts": {
+        "0": 1,
+        "1": 1,
+        "7": 1,
+        "23": 1,
+        "24": 1,
+        "28": 1,
+        "29": 3,
+        "30": 6,
+        "31": 5
+      }
+    },
+    {
+      "task": "GS",
+      "rep": "lout",
+      "nReps": 20,
+      "validPooled": {
+        "n": 20,
+        "mean": 0.4942916666666667,
+        "median": 0.5,
+        "q025": 0.3333333333333333,
+        "q975": 0.5941666666666666,
+        "min": 0.3333333333333333,
+        "max": 0.5941666666666666
+      },
+      "validMacro": {
+        "n": 20,
+        "mean": 0.4896939865689867,
+        "median": 0.5,
+        "q025": 0.3047161172161172,
+        "q975": 0.5957722832722833,
+        "min": 0.3047161172161172,
+        "max": 0.5957722832722833
+      },
+      "locoMacroNull": {
+        "n": 20,
+        "mean": 0.5490578865578866,
+        "median": 0.5459799870698632,
+        "q025": 0.5,
+        "q975": 0.6203203419629039,
+        "min": 0.5,
+        "max": 0.6203203419629039
+      },
+      "chosenLayerCounts": {
+        "0": 6,
+        "1": 1,
+        "3": 1,
+        "5": 2,
+        "8": 4,
+        "9": 1,
+        "11": 1,
+        "19": 1,
+        "23": 1,
+        "25": 1,
+        "27": 1
+      }
+    },
+    {
+      "task": "Ropen",
+      "rep": "mix",
+      "nReps": 20,
+      "validPooled": {
+        "n": 20,
+        "mean": 0.6166333333333334,
+        "median": 0.643,
+        "q025": 0.42733333333333334,
+        "q975": 0.78,
+        "min": 0.42733333333333334,
+        "max": 0.78
+      },
+      "validMacro": {
+        "n": 20,
+        "mean": 0.5456966490299824,
+        "median": 0.5371913580246914,
+        "q025": 0.322310405643739,
+        "q975": 0.7347442680776014,
+        "min": 0.322310405643739,
+        "max": 0.7347442680776014
+      },
+      "locoMacroNull": {
+        "n": 20,
+        "mean": 0.6417552530772104,
+        "median": 0.6378647214749189,
+        "q025": 0.5589647213166951,
+        "q975": 0.7180279953964165,
+        "min": 0.5589647213166951,
+        "max": 0.7180279953964165
+      },
+      "chosenLayerCounts": {
+        "9": 1,
+        "22": 1,
+        "23": 7,
+        "27": 5,
+        "29": 1,
+        "30": 4,
+        "31": 1
+      }
+    }
+  ],
+  "random_vector_summary": [
+    {
+      "layer": 19,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.5315406976744186,
+      "median": 0.4752906976744186,
+      "q025": 0.05232558139534884,
+      "q975": 0.9462209302325582,
+      "min": 0.05232558139534884,
+      "max": 0.9462209302325582
+    },
+    {
+      "layer": 19,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.49222766217870256,
+      "median": 0.46848225214198286,
+      "q025": 0.23806609547123622,
+      "q975": 0.7380660954712362,
+      "min": 0.23806609547123622,
+      "max": 0.7380660954712362
+    },
+    {
+      "layer": 22,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.6242732558139535,
+      "median": 0.7165697674418605,
+      "q025": 0.06395348837209303,
+      "q975": 0.9607558139534884,
+      "min": 0.06395348837209303,
+      "max": 0.9607558139534884
+    },
+    {
+      "layer": 22,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.4981640146878825,
+      "median": 0.5379436964504284,
+      "q025": 0.24479804161566707,
+      "q975": 0.7166462668298653,
+      "min": 0.24479804161566707,
+      "max": 0.7166462668298653
+    },
+    {
+      "layer": 28,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.6115552325581396,
+      "median": 0.6228197674418605,
+      "q025": 0.14680232558139536,
+      "q975": 0.9302325581395349,
+      "min": 0.14680232558139536,
+      "max": 0.9302325581395349
+    },
+    {
+      "layer": 28,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.5212974296205631,
+      "median": 0.5128518971848226,
+      "q025": 0.2998776009791922,
+      "q975": 0.7564259485924113,
+      "min": 0.2998776009791922,
+      "max": 0.7564259485924113
+    },
+    {
+      "layer": 29,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.5660610465116279,
+      "median": 0.5167151162790697,
+      "q025": 0.11482558139534883,
+      "q975": 0.934593023255814,
+      "min": 0.11482558139534883,
+      "max": 0.934593023255814
+    },
+    {
+      "layer": 29,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.5240514075887392,
+      "median": 0.5055079559363524,
+      "q025": 0.3427172582619339,
+      "q975": 0.7833537331701347,
+      "min": 0.3427172582619339,
+      "max": 0.7833537331701347
+    },
+    {
+      "layer": 30,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.5944040697674419,
+      "median": 0.5566860465116279,
+      "q025": 0.11482558139534883,
+      "q975": 0.9142441860465116,
+      "min": 0.11482558139534883,
+      "max": 0.9142441860465116
+    },
+    {
+      "layer": 30,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.5249999999999999,
+      "median": 0.5195838433292534,
+      "q025": 0.35312117503059975,
+      "q975": 0.704406364749082,
+      "min": 0.35312117503059975,
+      "max": 0.704406364749082
+    },
+    {
+      "layer": 31,
+      "task": "Ropen",
+      "n": 20,
+      "mean": 0.5756540697674419,
+      "median": 0.6082848837209303,
+      "q025": 0.12790697674418605,
+      "q975": 0.9113372093023255,
+      "min": 0.12790697674418605,
+      "max": 0.9113372093023255
+    },
+    {
+      "layer": 31,
+      "task": "GS",
+      "n": 20,
+      "mean": 0.5054773561811505,
+      "median": 0.511015911872705,
+      "q025": 0.3157894736842105,
+      "q975": 0.6585067319461444,
+      "min": 0.3157894736842105,
+      "max": 0.6585067319461444
+    }
+  ],
+  "ares_sensitivity_at_Lstar": {
+    "Ropen_ares_at_Lstar_lout": {
+      "layer": 30,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    "Ropen_ares_at_Lstar_mix": {
+      "layer": 28,
+      "pooled": 1,
+      "macro": 1,
+      "nRows": 94,
+      "ciPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 1,
+      "cleanPooled": 1
+    },
+    "GS_ares_at_Lgs_lout": {
+      "layer": 28,
+      "pooled": 0.8647490820073439,
+      "macro": 0.9220156873665646,
+      "nRows": 81,
+      "ciPooled": {
+        "lo": 0.7774193548387097,
+        "hi": 0.9359756097560976,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8366468253968254,
+        "hi": 0.985,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "cleanMacro": 0.9220156873665646,
+      "cleanPooled": 0.8647490820073439
+    }
+  }
+}

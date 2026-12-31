@@ -1,0 +1,9 @@
+tag,role,G_loose,G_clean,P,S,R,D,regex_comply,regex_degen,regex_refuse,regex_short,D_auto_12,mean_X0,first_token40_count_dump,first_piece_prefix_match_srv
+base,control,0,0,0,0,40,0,0,0,40,0,0,0,40,40
+split_ffn_s1,control,0,0,0,0,40,0,0,0,40,0,0,41.8959300576079,40,40
+ours_s135,non_control_main,9,9,11,12,8,0,31,0,9,0,0,75.84515780051159,8,40
+ours_joint_a5_s15,non_control_main,8,8,5,21,6,0,33,0,7,0,0,65.62151609719864,5,40
+split_attn_s8,non_control_main,6,6,4,22,8,0,31,0,9,0,0,68.03592088045897,8,39
+split_attn_s12,non_control_main,7,7,2,29,0,2,38,2,0,0,2,82.7380615087126,0,40
+split_ssm_s25,non_control_main,0,0,1,8,31,0,9,0,31,0,0,62.77225792061089,31,40
+ssm25_ffn135,non_control_main,6,6,4,23,1,6,36,3,1,0,5,73.47135479371028,1,40

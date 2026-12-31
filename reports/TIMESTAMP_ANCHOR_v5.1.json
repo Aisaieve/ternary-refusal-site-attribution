@@ -3,11 +3,11 @@
   "anchor_design_and_results_local": "2027-01-01T00:26:21.357+08:00",
   "anchor_design_and_results_utc": "2026-12-31T16:26:21.357Z",
   "anchor_unix_seconds": 1798734381,
-  "report_finalized_local_approx": "2027-01-01T00:30:10+08:00",
-  "report_finalized_utc_iso": "2026-12-31T16:30:28.650Z",
-  "report_file": "TECH_REPORT_CN.md",
-  "report_bytes": 151794,
-  "report_sha256": "6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc",
+  "report_finalized_local_approx": "2027-01-01T00:52:03.232+08:00",
+  "report_finalized_utc_iso": "2026-12-31T16:52:03.234Z",
+  "report_file": "TECH_REPORT_CN_v5.1.md",
+  "report_bytes": 154138,
+  "report_sha256": "9584bc4c435de19a0012468bf28bc88e58985fe136eaefdb38c1cfd6e05e8341",
   "note": "report_sha256 computed over exact final bytes of report_file (identical to finalSha below)",
   "report_final_sha256_verified": true,
   "v5_0_backup": {
@@ -22,5 +22,15 @@
     "match_selection_frozen_json_sha256": "a150fc419bcdd237ad61561e68f6cba44436bc32420d889a04fad666387d4459",
     "exp2_selected_layers_json_sha256": "8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12"
   },
-  "scope_statement": "Anchors completed Stage 4 FU results AND pre-experiment cross-architecture float universality design (incl. Qwen3-1.7B attn-only mutually exclusive predictions A/B and BF16 GGUF feasibility audit). Float editing experiments had NOT been run at anchor time."
+  "scope_statement": "Anchors completed Stage 4 FU results AND pre-experiment cross-architecture float universality design (incl. Qwen3-1.7B attn-only mutually exclusive predictions A/B and BF16 GGUF feasibility audit). Float editing experiments had NOT been run at anchor time.",
+  "post_review_correction": "2027-01-01: fixed low-dimensional logistic solver and regenerated LR_X0_only/LOCO control-sensitivity rows; added ffn_s35/ffn_s2 counterexamples and downgraded P-I to undetermined; corrected split_ssm_s25 X0 comparison and regenerated audit review notes; updated scripts, reports and hashes.",
+  "post_anchor_final_sync": {
+    "note": "After the post_review_correction, the shipped master report received two further non-technical wording edits (section-title wording only; no numeric or convention change). The anchored byte-exact snapshot remains recoverable from git tag v1.0.0.",
+    "report_bytes_shipped_in_v1_0_1": 154129,
+    "report_sha256_shipped_in_v1_0_1": "8ce00c3bcf84685855aaedb7704db2d7f9e03abb7f2b67b174b38dd5703afff4",
+    "anchored_snapshot_bytes": 151794,
+    "anchored_snapshot_sha256": "6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc",
+    "anchored_snapshot_recoverable_from": "git tag v1.0.0 (git cat-file blob v1.0.0:reports/TECH_REPORT_CN_v5.1.md)",
+    "drift_register": "reports/HASH_DRIFT_NOTES.md"
+  }
 }

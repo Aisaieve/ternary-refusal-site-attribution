@@ -141,10 +141,91 @@ function fitFromPrep(prep, y, C = 1.0) {
     }
     return { w, intercept: b, mean, sd, C, objective: lastObj, iterations: lastIter };
 }
-function fit(X, y, C = 1.0, pDim) { return fitFromPrep(prepareFold(X, pDim), y, C); }
+// Primal Newton solver for low-dimensional designs (p << n). The dual formulation below
+// becomes rank-deficient when p is tiny (e.g. p=1 with n≈300), so use this path for small p.
+function fitPrimal(X, y, C = 1.0) {
+    const n = X.length, p = X[0].length;
+    const mean = new Float64Array(p), sd = new Float64Array(p);
+    for (let j = 0; j < p; j++) {
+        let s = 0; for (let i = 0; i < n; i++) s += X[i][j];
+        mean[j] = s / n;
+        let v = 0; for (let i = 0; i < n; i++) { const d = X[i][j] - mean[j]; v += d * d; }
+        sd[j] = Math.sqrt(v / n); if (!(sd[j] > 1e-10)) sd[j] = 1.0;
+    }
+    const Z = new Array(n);
+    for (let i = 0; i < n; i++) {
+        const z = new Float64Array(p);
+        for (let j = 0; j < p; j++) z[j] = (X[i][j] - mean[j]) / sd[j];
+        Z[i] = z;
+    }
+    const lambda = 1.0 / C;
+    const w = new Float64Array(p);
+    let b = 0.0;
+    const objective = (wv, bv) => {
+        let val = 0.0;
+        for (let i = 0; i < n; i++) {
+            let s = bv; const zi = Z[i];
+            for (let j = 0; j < p; j++) s += zi[j] * wv[j];
+            val += softplus(s) - y[i] * s;
+        }
+        for (let j = 0; j < p; j++) val += 0.5 * lambda * wv[j] * wv[j];
+        return val;
+    };
+    let lastObj = objective(w, b), lastIter = 0;
+    const dim = p + 1;
+    const H = new Float64Array(dim * dim), g = new Float64Array(dim);
+    for (let iter = 0; iter < 100; iter++) {
+        g.fill(0); H.fill(0);
+        for (let i = 0; i < n; i++) {
+            const zi = Z[i]; let s = b;
+            for (let j = 0; j < p; j++) s += zi[j] * w[j];
+            const pr = sigmoid(s), d = pr - y[i], wt = pr * (1 - pr);
+            for (let j = 0; j < p; j++) {
+                g[j] += zi[j] * d;
+                const hjBase = j * dim;
+                for (let k = 0; k < p; k++) H[hjBase + k] += wt * zi[j] * zi[k];
+                H[hjBase + p] += wt * zi[j];
+                H[p * dim + j] += wt * zi[j];
+            }
+            g[p] += d;
+            H[p * dim + p] += wt;
+        }
+        for (let j = 0; j < p; j++) { g[j] += lambda * w[j]; H[j * dim + j] += lambda; }
+        const negG = new Float64Array(dim); for (let j = 0; j < dim; j++) negG[j] = -g[j];
+        let delta = solveLinear(H, negG, dim);
+        if (!delta) {
+            for (let j = 0; j < dim; j++) H[j * dim + j] += 1e-8;
+            delta = solveLinear(H, negG, dim);
+        }
+        if (!delta) break;
+        let gDotD = 0; for (let j = 0; j < dim; j++) gDotD += g[j] * delta[j];
+        if (!(gDotD < 0)) gDotD = -1e-12;
+        let stepNorm = 0; for (let j = 0; j < dim; j++) stepNorm += delta[j] * delta[j];
+        stepNorm = Math.sqrt(stepNorm);
+        const wNew = new Float64Array(w);
+        let t = 1.0, ok = false;
+        for (let bt = 0; bt < 30; bt++) {
+            for (let j = 0; j < p; j++) wNew[j] = w[j] + t * delta[j];
+            const bNew = b + t * delta[p];
+            const o = objective(wNew, bNew);
+            if (o <= lastObj + 1e-4 * t * gDotD) { w.set(wNew); b = bNew; lastObj = o; ok = true; break; }
+            t *= 0.5;
+        }
+        if (!ok) break;
+        lastIter = iter + 1;
+        if (t * stepNorm < 1e-8) break;
+    }
+    return { w: Float64Array.from(w), intercept: b, mean, sd, C, objective: lastObj, iterations: lastIter };
+}
+
+function fit(X, y, C = 1.0, pDim) {
+    const p = pDim || X[0].length;
+    if (p <= 64) return fitPrimal(X, y, C);
+    return fitFromPrep(prepareFold(X, p), y, C);
+}
 function decision(m, row) { let s = m.intercept; for (let j = 0; j < row.length; j++) s += m.w[j] * ((row[j] - m.mean[j]) / m.sd[j]); return s; }
 
-module.exports = { prepareFold, fitFromPrep, fit, decision, solveLinear };
+module.exports = { prepareFold, fitFromPrep, fit, fitPrimal, decision, solveLinear };
 
 if (require.main === module) {
     const S = require('./stage3_stats.js');

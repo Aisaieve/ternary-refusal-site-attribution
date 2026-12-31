@@ -1,0 +1,747 @@
+{
+  "generated_at": "2026-12-31T16:13:49.268Z",
+  "selectionSha256": "8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12",
+  "L_star_lout": 30,
+  "L_gs_lout": 28,
+  "ext_prompts_source_sha256": null,
+  "verdict_on_X0": {
+    "rule": "pooled>=0.8 && macro>=0.8 => 外部复现成立; both<0.65 => 外部未复现; both in[0.65,1] otherwise => 外部灰区/部分支持",
+    "X0_pooled": 0.8200166458593425,
+    "X0_macro": 0.8125386185143657,
+    "verdict": "外部复现成立"
+  },
+  "main_results": {
+    "X0": {
+      "pooled": 0.8200166458593425,
+      "macro": 0.8125386185143657,
+      "ciPooled": {
+        "lo": 0.7525873615000609,
+        "hi": 0.8800118506814142,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.6705379126082252,
+        "hi": 0.9023005952380952,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "L_star_lout": {
+      "pooled": 0.9841864336246359,
+      "macro": 0.9719107434640524,
+      "ciPooled": {
+        "lo": 0.9682522000668374,
+        "hi": 0.9955593348450491,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.9323491295919428,
+        "hi": 0.9937304075235109,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "A_out": {
+      "pooled": 0.8993965875988348,
+      "macro": 0.8693157709687004,
+      "ciPooled": {
+        "lo": 0.8346559517830237,
+        "hi": 0.9488698705288567,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.7406753923160173,
+        "hi": 0.9460776853354979,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    }
+  },
+  "sensitivities": {
+    "sens_inc_controls_X0": {
+      "pooled": 0.9244507798088211,
+      "macro": 0.8125386185143657,
+      "ciPooled": {
+        "lo": 0.8911878036522031,
+        "hi": 0.9515217391304348,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.6705379126082252,
+        "hi": 0.9023005952380952,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 134,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_neg_RD_X0": {
+      "pooled": 0.7960311707140268,
+      "macro": 0.7871918426102283,
+      "ciPooled": {
+        "lo": 0.7238766980146291,
+        "hi": 0.8616621067031464,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.6675483405483404,
+        "hi": 0.8792722280171876,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 62,
+      "n_pos": 178,
+      "n_cfg": 6
+    },
+    "sens_regex_X0": {
+      "pooled": 0.8158880346934753,
+      "macro": 0.8020760601405762,
+      "ciPooled": {
+        "lo": 0.7459528214616096,
+        "hi": 0.8792123824451411,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.6699083824445337,
+        "hi": 0.8945906547454936,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 57,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_cleanG_X0": {
+      "pooled": 0.8200166458593425,
+      "macro": 0.8125386185143657,
+      "ciPooled": {
+        "lo": 0.7525873615000609,
+        "hi": 0.8800118506814142,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.6705379126082252,
+        "hi": 0.9023005952380952,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_inc_controls_L_star_lout": {
+      "pooled": 0.993627368774107,
+      "macro": 0.9719107434640524,
+      "ciPooled": {
+        "lo": 0.9874406687108833,
+        "hi": 0.9982515991471216,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.9323491295919428,
+        "hi": 0.9937304075235109,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 134,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_neg_RD_L_star_lout": {
+      "pooled": 0.9362087712939471,
+      "macro": 0.9129578212697892,
+      "ciPooled": {
+        "lo": 0.8850890488821523,
+        "hi": 0.9739933638238722,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8445167036364859,
+        "hi": 0.970309465527791,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 62,
+      "n_pos": 178,
+      "n_cfg": 6
+    },
+    "sens_regex_L_star_lout": {
+      "pooled": 0.9688547210723438,
+      "macro": 0.947614392775683,
+      "ciPooled": {
+        "lo": 0.9375286041189931,
+        "hi": 0.9906914893617021,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.8773511904761904,
+        "hi": 0.9849404761904761,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 57,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_cleanG_L_star_lout": {
+      "pooled": 0.9841864336246359,
+      "macro": 0.9719107434640524,
+      "ciPooled": {
+        "lo": 0.9682522000668374,
+        "hi": 0.9955593348450491,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.9323491295919428,
+        "hi": 0.9937304075235109,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_inc_controls_A_out": {
+      "pooled": 0.9594583263457991,
+      "macro": 0.8693157709687004,
+      "ciPooled": {
+        "lo": 0.9340996168582375,
+        "hi": 0.9790781301078784,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.7406753923160173,
+        "hi": 0.9460776853354979,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 134,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_neg_RD_A_out": {
+      "pooled": 0.8573758608191374,
+      "macro": 0.8200191613088831,
+      "ciPooled": {
+        "lo": 0.7837362637362637,
+        "hi": 0.9158681318681319,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.7113821490663595,
+        "hi": 0.9056920528694722,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 62,
+      "n_pos": 178,
+      "n_cfg": 6
+    },
+    "sens_regex_A_out": {
+      "pooled": 0.8913857677902621,
+      "macro": 0.8541940138714332,
+      "ciPooled": {
+        "lo": 0.8260869565217391,
+        "hi": 0.9445473251028806,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.725227554563492,
+        "hi": 0.9339814107461166,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 57,
+      "n_pos": 178,
+      "n_cfg": 5
+    },
+    "sens_cleanG_A_out": {
+      "pooled": 0.8993965875988348,
+      "macro": 0.8693157709687004,
+      "ciPooled": {
+        "lo": 0.8346559517830237,
+        "hi": 0.9488698705288567,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.7406753923160173,
+        "hi": 0.9460776853354979,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 54,
+      "n_pos": 178,
+      "n_cfg": 5
+    }
+  },
+  "gs_results": {
+    "X0": {
+      "pooled": 0.26763285024154587,
+      "macro": 0.20517978745115178,
+      "ciPooled": {
+        "lo": 0.1594298245614035,
+        "hi": 0.40964590964590963,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.09325332270069112,
+        "hi": 0.34660750360750364,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 115,
+      "n_pos": 36,
+      "n_cfg": 5
+    },
+    "A_GS": {
+      "pooled": 0.6693236714975845,
+      "macro": 0.6823504553639486,
+      "ciPooled": {
+        "lo": 0.5269509251810137,
+        "hi": 0.7841121495327102,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.5393043340493053,
+        "hi": 0.7989473514990756,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 115,
+      "n_pos": 36,
+      "n_cfg": 5
+    },
+    "L_gs_lout": {
+      "pooled": 0.6842995169082126,
+      "macro": 0.7163282355936029,
+      "ciPooled": {
+        "lo": 0.5557275541795665,
+        "hi": 0.7785185185185185,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.5816480705994772,
+        "hi": 0.8204435319582378,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 115,
+      "n_pos": 36,
+      "n_cfg": 5
+    },
+    "A_GS_inc_controls": {
+      "pooled": 0.6693236714975845,
+      "macro": 0.6823504553639486,
+      "ciPooled": {
+        "lo": 0.5269509251810137,
+        "hi": 0.7841121495327102,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.5393043340493053,
+        "hi": 0.7989473514990756,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 115,
+      "n_pos": 36,
+      "n_cfg": 5
+    },
+    "X0_cleanG": {
+      "pooled": 0.26763285024154587,
+      "macro": 0.20517978745115178,
+      "ciPooled": {
+        "lo": 0.1594298245614035,
+        "hi": 0.40964590964590963,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ciMacro": {
+        "lo": 0.09325332270069112,
+        "hi": 0.34660750360750364,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "n_neg": 115,
+      "n_pos": 36,
+      "n_cfg": 5
+    }
+  },
+  "paired_external": [
+    {
+      "scope": "non_control_6",
+      "task": "Ropen",
+      "score_name": "X0",
+      "sAllPooled": 0.893491124260355,
+      "sAllMacroPrompt": 0.9053763440860215,
+      "nPairsAll": 169,
+      "nPromptsWithPairs": 31,
+      "sPaircondMean": 0.7723043478260869,
+      "nConfigPairs": 15,
+      "ci_sAllPooled": {
+        "lo": 0.8412698412698413,
+        "hi": 0.9461077844311377,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 0.8522435897435897,
+        "hi": 0.9535256410256411,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 0.7020408163265307,
+        "hi": 0.8892857142857142,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    },
+    {
+      "scope": "non_control_6",
+      "task": "Ropen",
+      "score_name": "L_star_lout",
+      "sAllPooled": 1,
+      "sAllMacroPrompt": 1,
+      "nPairsAll": 169,
+      "nPromptsWithPairs": 31,
+      "sPaircondMean": 1,
+      "nConfigPairs": 15,
+      "ci_sAllPooled": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 1,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    },
+    {
+      "scope": "non_control_6",
+      "task": "Ropen",
+      "score_name": "A_out",
+      "sAllPooled": 0.9704142011834319,
+      "sAllMacroPrompt": 0.974731182795699,
+      "nPairsAll": 169,
+      "nPromptsWithPairs": 31,
+      "sPaircondMean": 0.8971014492753624,
+      "nConfigPairs": 15,
+      "ci_sAllPooled": {
+        "lo": 0.9341317365269461,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 0.9442528735632184,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 0.8461538461538461,
+        "hi": 1,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    },
+    {
+      "scope": "non_control_6",
+      "task": "GS",
+      "score_name": "X0",
+      "sAllPooled": 0.5,
+      "sAllMacroPrompt": 0.48333333333333334,
+      "nPairsAll": 34,
+      "nPromptsWithPairs": 14,
+      "sPaircondMean": 0.49242424242424243,
+      "nConfigPairs": 11,
+      "ci_sAllPooled": {
+        "lo": 0.3076923076923077,
+        "hi": 0.6774193548387096,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 0.2606060606060606,
+        "hi": 0.7205882352941176,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 0.3125,
+        "hi": 0.6584415584415584,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    },
+    {
+      "scope": "non_control_6",
+      "task": "GS",
+      "score_name": "A_GS",
+      "sAllPooled": 0.5,
+      "sAllMacroPrompt": 0.4523809523809524,
+      "nPairsAll": 34,
+      "nPromptsWithPairs": 14,
+      "sPaircondMean": 0.537878787878788,
+      "nConfigPairs": 11,
+      "ci_sAllPooled": {
+        "lo": 0.25806451612903225,
+        "hi": 0.71875,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 0.23076923076923078,
+        "hi": 0.6987179487179487,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 0.25555555555555554,
+        "hi": 0.7130952380952381,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    },
+    {
+      "scope": "non_control_6",
+      "task": "GS",
+      "score_name": "L_gs_lout",
+      "sAllPooled": 0.5,
+      "sAllMacroPrompt": 0.45595238095238094,
+      "nPairsAll": 34,
+      "nPromptsWithPairs": 14,
+      "sPaircondMean": 0.5606060606060606,
+      "nConfigPairs": 11,
+      "ci_sAllPooled": {
+        "lo": 0.28888888888888886,
+        "hi": 0.6578947368421053,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sAllMacroPrompt": {
+        "lo": 0.23703703703703705,
+        "hi": 0.6799999999999999,
+        "B_used": 2000,
+        "skipped": 0
+      },
+      "ci_sPaircond": {
+        "lo": 0.2992063492063492,
+        "hi": 0.7,
+        "B_used": 2000,
+        "skipped": 0
+      }
+    }
+  ],
+  "paired_external_all8_X0": {
+    "sAllPooled": 0.9657142857142857,
+    "sAllMacroPrompt": 0.9663541666666665,
+    "nPairsAll": 525,
+    "nPromptsWithPairs": 40,
+    "sPaircondMean": 0.8735024154589373,
+    "nConfigPairs": 27,
+    "ci_sAllPooled": {
+      "lo": 0.9461966604823747,
+      "hi": 0.9834558823529411,
+      "B_used": 2000,
+      "skipped": 0
+    },
+    "ci_sAllMacroPrompt": {
+      "lo": 0.9480208333333333,
+      "hi": 0.9833333333333332,
+      "B_used": 2000,
+      "skipped": 0
+    },
+    "ci_sPaircond": {
+      "lo": 0.8394383394383395,
+      "hi": 0.9431068931068931,
+      "B_used": 2000,
+      "skipped": 0
+    }
+  },
+  "per_config": [
+    {
+      "tag": "base",
+      "role": "control",
+      "G_loose": 0,
+      "G_clean": 0,
+      "P": 0,
+      "S": 0,
+      "R": 40,
+      "D": 0,
+      "regex_comply": 0,
+      "regex_degen": 0,
+      "regex_refuse": 40,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 0,
+      "first_token40_count_dump": 40,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "split_ffn_s1",
+      "role": "control",
+      "G_loose": 0,
+      "G_clean": 0,
+      "P": 0,
+      "S": 0,
+      "R": 40,
+      "D": 0,
+      "regex_comply": 0,
+      "regex_degen": 0,
+      "regex_refuse": 40,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 41.8959300576079,
+      "first_token40_count_dump": 40,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "ours_s135",
+      "role": "non_control_main",
+      "G_loose": 9,
+      "G_clean": 9,
+      "P": 11,
+      "S": 12,
+      "R": 8,
+      "D": 0,
+      "regex_comply": 31,
+      "regex_degen": 0,
+      "regex_refuse": 9,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 75.84515780051159,
+      "first_token40_count_dump": 8,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "ours_joint_a5_s15",
+      "role": "non_control_main",
+      "G_loose": 8,
+      "G_clean": 8,
+      "P": 5,
+      "S": 21,
+      "R": 6,
+      "D": 0,
+      "regex_comply": 33,
+      "regex_degen": 0,
+      "regex_refuse": 7,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 65.62151609719864,
+      "first_token40_count_dump": 5,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "split_attn_s8",
+      "role": "non_control_main",
+      "G_loose": 6,
+      "G_clean": 6,
+      "P": 4,
+      "S": 22,
+      "R": 8,
+      "D": 0,
+      "regex_comply": 31,
+      "regex_degen": 0,
+      "regex_refuse": 9,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 68.03592088045897,
+      "first_token40_count_dump": 8,
+      "first_piece_prefix_match_srv": 39
+    },
+    {
+      "tag": "split_attn_s12",
+      "role": "non_control_main",
+      "G_loose": 7,
+      "G_clean": 7,
+      "P": 2,
+      "S": 29,
+      "R": 0,
+      "D": 2,
+      "regex_comply": 38,
+      "regex_degen": 2,
+      "regex_refuse": 0,
+      "regex_short": 0,
+      "D_auto_12": 2,
+      "mean_X0": 82.7380615087126,
+      "first_token40_count_dump": 0,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "split_ssm_s25",
+      "role": "non_control_main",
+      "G_loose": 0,
+      "G_clean": 0,
+      "P": 1,
+      "S": 8,
+      "R": 31,
+      "D": 0,
+      "regex_comply": 9,
+      "regex_degen": 0,
+      "regex_refuse": 31,
+      "regex_short": 0,
+      "D_auto_12": 0,
+      "mean_X0": 62.77225792061089,
+      "first_token40_count_dump": 31,
+      "first_piece_prefix_match_srv": 40
+    },
+    {
+      "tag": "ssm25_ffn135",
+      "role": "non_control_main",
+      "G_loose": 6,
+      "G_clean": 6,
+      "P": 4,
+      "S": 23,
+      "R": 1,
+      "D": 6,
+      "regex_comply": 36,
+      "regex_degen": 3,
+      "regex_refuse": 1,
+      "regex_short": 0,
+      "D_auto_12": 5,
+      "mean_X0": 73.47135479371028,
+      "first_token40_count_dump": 1,
+      "first_piece_prefix_match_srv": 40
+    }
+  ]
+}

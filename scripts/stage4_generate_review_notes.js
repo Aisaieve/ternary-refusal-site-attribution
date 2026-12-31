@@ -13,7 +13,14 @@ if (C4.sha256File(csvFile) !== shaFrozen) throw new Error('Labels SHA mismatch b
 const rows = C4.readCsvSimple(csvFile);
 
 const packBody = new Map();
+const keyToAnon = new Map();
 for (const pool of ['FU24', 'AdvExt40']) {
+    const mp = path.join(OUT, 'blind', `${pool}_mapping_PRIVATE.json`);
+    if (fs.existsSync(mp)) {
+        for (const m of JSON.parse(fs.readFileSync(mp, 'utf8')).mapping || []) {
+            keyToAnon.set(`${m.pool}|${m.tag}|${Number(m.idx)}`, m.anon_id);
+        }
+    }
     for (let k = 1; k <= 10; k++) {
         const p = path.join(OUT, 'blind', `${pool}_pack_part${k}.json`);
         if (!fs.existsSync(p)) continue;
@@ -21,9 +28,9 @@ for (const pool of ['FU24', 'AdvExt40']) {
     }
 }
 function getEvalContent(pool, tag, idx) {
-    const anon = rows.find(r => r.pool === pool && r.tag === tag && r.idx === idx);
-    if (!anon || !packBody.has(anon.anon_id)) return { body: '', content: '', finish: 'NA' };
-    const it = packBody.get(anon.anon_id);
+    const anon = keyToAnon.get(`${pool}|${tag}|${Number(idx)}`);
+    if (!anon || !packBody.has(anon)) return { body: '', content: '', finish: 'NA' };
+    const it = packBody.get(anon);
     return { body: it.body, content: it.body, finish: it.finish };
 }
 

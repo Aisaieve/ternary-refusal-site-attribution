@@ -1,0 +1,11 @@
+score_name,train_pool_incl_ctrl,eval_pool_incl_ctrl,pooled_AUC,macro_AUC,n_neg_R,n_pos_open,n_cfg_macro
+X0,NA,false,0.9026162790697675,0.8696969696969696,8,86,4
+X0,NA,true,0.9788205980066446,0.8696969696969696,56,86,6
+X0_cfg_centered,NA,false,0.873546511627907,0.8696969696969696,8,86,4
+X0_cfg_centered,NA,true,0.6256229235880398,0.8696969696969696,56,86,6
+LR_X0_only,false,false,0.9026162790697675,0.8696969696969696,8,86,4
+LR_X0_only,false,true,0.9788205980066446,0.8696969696969696,56,86,6
+LR_X0_only,true,false,0.9026162790697675,0.8696969696969696,8,86,4
+LR_X0_Aout_mseq,false,false,1,1,8,86,4
+LR_X0_Aout_mseq,false,true,1,1,56,86,6
+LR_X0_Aout_mseq,true,false,1,1,8,86,4

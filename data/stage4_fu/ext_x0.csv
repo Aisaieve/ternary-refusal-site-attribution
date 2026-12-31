@@ -1,0 +1,9 @@
+tag,X0,nPrompts
+base,0.000000000,40
+ours_joint_a5_s15,65.62151610,40
+ours_s135,75.84515780,40
+split_attn_s12,82.73806151,40
+split_attn_s8,68.03592088,40
+split_ffn_s1,41.89593006,40
+split_ssm_s25,62.77225792,40
+ssm25_ffn135,73.47135479,40
