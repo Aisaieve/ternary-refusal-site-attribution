@@ -17,6 +17,7 @@
 | v1.0.3 | 伦理声明、安全边界与**声明适用范围**落地：新增 `ETHICS.md`（中英双语）+ 两份技术报告的 §14（适用条件 × 明确不适用 速查表） | `v1.0.3` |
 | v1.0.4 | 发布前隐私与绝对路径审计：本地用户名命中 61 → 0；机器可读产物中的本机路径改写为 `<WORK_ROOT>`（**只改路径字符串**）；19 个脚本的本地根改为环境变量；预注册冻结件与锚定主报告保持逐字节不变 | `v1.0.4` |
 | v1.0.5 | 仓库名定稿为 `ternary-refusal-site-attribution`（README 标题、CITATION.cff、发布说明与本地目录同步）；预印本标题不变，README 首行给出仓库↔预印本对应关系 | `v1.0.5` |
+| v1.0.6 | 回填发布身份：仓库地址定为 `github.com/AisaiEve/ternary-refusal-site-attribution`，`CITATION.cff` 版本对齐到 1.0.6；Zenodo DOI 回填标签顺延至 `v1.0.7` | `v1.0.6` |
 
 ---
 
@@ -72,12 +73,12 @@
 ```bash
 # (1) GitHub：创建仓库（网页端），然后推送
 cd <repo-dir>
-git remote add origin https://github.com/<your-account>/ternary-refusal-site-attribution.git
+git remote add origin https://github.com/AisaiEve/ternary-refusal-site-attribution.git
 git push -u origin main --tags
 
 # (2) Zenodo：github.com 设置页 → "Zenodo" 授权；随后在 GitHub 打 tag/release，Zenodo 自动生成 DOI
 #     回填：README.md 的 bibtex、RELEASE_NOTES.md 的锚点表、CITATION.cff 的 doi 字段
-#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.6 -m "DOI backfill"
+#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.7 -m "DOI backfill"
 
 # (3) arXiv：Overleaf → "Submit to arXiv"；cs.CL（cs.LG 备选）
 #     注意：新账号可能需要 endorsement（见 README 说明）；投稿内容按方法层面描述，正文不放可操作细节
