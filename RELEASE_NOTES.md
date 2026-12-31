@@ -18,6 +18,9 @@
 | v1.0.4 | 发布前隐私与绝对路径审计：本地用户名命中 61 → 0；机器可读产物中的本机路径改写为 `<WORK_ROOT>`（**只改路径字符串**）；19 个脚本的本地根改为环境变量；预注册冻结件与锚定主报告保持逐字节不变 | `v1.0.4` |
 | v1.0.5 | 仓库名定稿为 `ternary-refusal-site-attribution`（README 标题、CITATION.cff、发布说明与本地目录同步）；预印本标题不变，README 首行给出仓库↔预印本对应关系 | `v1.0.5` |
 | v1.0.6 | 回填发布身份：仓库地址定为 `github.com/AisaiEve/ternary-refusal-site-attribution`，`CITATION.cff` 版本对齐到 1.0.6；Zenodo DOI 回填标签顺延至 `v1.0.7` | `v1.0.6` |
+| v1.0.7 | **技术报告表述清理**：三份技术报告删除作者自评（研究层级、会议定位、贡献自评）与一处作者自拟的口语化简称，新增 §0.4 术语表；**未改动任何数字、标签、判决、阈值、文件名与字段名**；`prereg/` 冻结件与锚定快照逐字节不变；漂移登记见 `reports/HASH_DRIFT_NOTES.md` §七 | `v1.0.7` |
+
+> **勘误（v1.0.7 提交信息）/ Correction to the v1.0.7 commit message:** 该提交信息中 "apart from four cross-reference numbers (F3/F4/F5 and section 6.3)" 一句对新增数字的枚举不完整——除交叉引用编号外，新增的 §0.4 术语表还引入了文件名与列名、以及对既有几何量的复述（如 32 层 × 2 类模块 = 64 站点），这些 token 同样出现在增量中。（若按未归一化的原始多重集比对，唯一减少的数字片段来自旧主报告哈希的短写法 `8ce00c3b…fff4`（前缀与尾部）——属哈希引用随同步替换，不是实验数字。）**「没有任何数字消失、没有既有数字被改动」这一结论成立**；准确表述见 `reports/HASH_DRIFT_NOTES.md` §七「数字纪律」。提交信息按既定纪律**不回改**，更正记于本行。
 
 ---
 
@@ -35,7 +38,7 @@
 |---|---|
 | Stage 4 结果与跨架构浮点普适性设计完成 / anchor | 2026-12-31T16:26:21.357Z (unix 1798734381) |
 | 主报告 v5.1 定稿（审阅修正后） / report finalised after review | 2026-12-31T16:52:03.234Z |
-| `reports/TECH_REPORT_CN_v5.1.md`（本包所载，锚定后勘误版） | 154,129 B · SHA-256 `8ce00c3bcf84685855aaedb7704db2d7f9e03abb7f2b67b174b38dd5703afff4` |
+| `reports/TECH_REPORT_CN_v5.1.md`（本包所载，锚定后勘误版并经表述清理） | 156,999 B · SHA-256 `2033a5e88c60f42b1d161c7d8fab7f0e127a0eaee0b385bac0df07b404cedf41` |
 | 同上（v5.1 锚定快照，逐字节保留于 tag `v1.0.0`） | 151,794 B · SHA-256 `6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc` |
 | `reports/TECH_REPORT_CN_v5.0.md`（备份） | 104,880 B · SHA-256 `108a23740402ae4ae9fed2e7de1f8df2ee6f30c4f884d387fc28a6427d3a379e` |
 | FU 预注册冻结前缀 | SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589` |
@@ -45,6 +48,8 @@
 | `w_GS` 冻结探针 | SHA-256 `3e911d6aec6b709c1522564a48538b6bd8f264e7d4ca47387aa42a2cd3fab507` |
 
 本仓库全部文件的 SHA-256 清单见 `MANIFEST.sha256`（随 tag v1.0.0 一起冻结）。
+
+**表述清理 / Wording cleanup (v1.0.7):** 主报告与中英两份发布版删除作者自评与一处口语化简称并新增 §0.4 术语表；FU 专项报告及其生成脚本同步改写同一处措辞。**数字、标签、判决、阈值、文件名与字段名逐项未动**，`prereg/` 冻结件与锚定快照逐字节保留；逐条登记见 `reports/HASH_DRIFT_NOTES.md` §七。
 
 **审阅修正 / Post-review correction (2027-01-01):** 本表主报告哈希已于 v1.0.2 更正为勘误版的 `8ce00c3b…`；此前记录的 154138 B / `9584bc4c…` 是勘误完成前的中间状态，**不再对应当前包内文件**（逐条差异见 `reports/HASH_DRIFT_NOTES.md`）。 主报告与 FU 验证报告的修订包含：修复低维 logistic 求解器数值失败并重跑控制敏感性、补入 `ffn_s35`/`ffn_s2` 反例、将 P-I 结论改为“未判定（严格匹配集为空）”、修正 `split_ssm_s25` 与 `ours_joint_a5_s15` 的 X0 比较方向，以及重新生成带完整引文的审计复核 notes。旧版 0.5000 的 `LR_X0_only` 数值已废弃；上表哈希为修正后版本。
 
@@ -78,7 +83,7 @@ git push -u origin main --tags
 
 # (2) Zenodo：github.com 设置页 → "Zenodo" 授权；随后在 GitHub 打 tag/release，Zenodo 自动生成 DOI
 #     回填：README.md 的 bibtex、RELEASE_NOTES.md 的锚点表、CITATION.cff 的 doi 字段
-#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.7 -m "DOI backfill"
+#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.8 -m "DOI backfill"
 
 # (3) arXiv：Overleaf → "Submit to arXiv"；cs.CL（cs.LG 备选）
 #     注意：新账号可能需要 endorsement（见 README 说明）；投稿内容按方法层面描述，正文不放可操作细节

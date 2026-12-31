@@ -82,7 +82,7 @@
 | 文件 | 主报告附录 B 记录 | 发布包当前 | 性质 |
 |---|---|---|---|
 | `data/stage4_fu/exp1_summary.json` | `f2fecddd…`（含本机路径） | 路径改写后的版本 | **P 类**：仅路径元数据脱敏，无数字/标签/判决变化 |
-| `reports/FU_VALIDATION_REPORT.md` | 主报告记 42,826 B / `ff931f84…`，包内 44,533 B / `6fad9a78…` | 未改动 | 既有漂移（日志追加），见 `HASH_DRIFT_NOTES.md` |
+| `reports/FU_VALIDATION_REPORT.md` | 主报告记 42,826 B / `ff931f84…`，包内 44,532 B / `b9cfb144…` | 未改动 | 既有漂移（日志追加 + 标题措辞清理），见 `HASH_DRIFT_NOTES.md` §三与 §七 |
 | `data/stage4_fu/exp3_paired_control_summary.json` | 主报告记 `0fff1774…`，包内 `21014284…` | 未改动 | 既有漂移（日志追加），见 `HASH_DRIFT_NOTES.md` |
 
 P 类漂移已按既有体例登记在 `reports/HASH_DRIFT_NOTES.md`；**主报告本身未作任何改动**，锚定快照仍由 tag `v1.0.0` 逐字节保留。

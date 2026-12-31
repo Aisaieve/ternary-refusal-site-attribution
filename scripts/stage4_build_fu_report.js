@@ -52,7 +52,7 @@ const L = [];
 const push = s => L.push(s);
 
 // Title & executive summary
-push('# 大彩票三验证（F3/F4/F5）预注册执行报告（FU Validation Report）');
+push('# Stage 4 独立预注册验证（F3/F4/F5）执行报告（FU Validation Report）');
 push('');
 push(`- 生成时间：${new Date().toISOString()}`);
 push(`- 预注册文件：\`Bonsai/FU_PREREG.md\`（冻结备份 ${prefixLen} 字节，SHA-256 \`${preregFrozenSha}\`）。`);
@@ -79,7 +79,7 @@ const p2Verdict = (ls.criterion_layerSeparation_bothDropsGe005 ? '支持“R/ope
     `；fresh 来源判据：mix−ffn 验证 macro 差 = ${f4(fsFresh.diff_mix_minus_ffn_macro)}（${fsFresh.criterion_freshMixerPrefersRopen ? '≥0.05，支持 R/open 门更直接读 mixer fresh' : '<0.05，未达 mixer fresh 显著优先阈值'}）。`;
 
 const p3Verdict = e3ext.verdict_on_X0 ? e3ext.verdict_on_X0.verdict : 'NA';
-push('## 0. 一页结论摘要（三张大彩票分别独立判定）');
+push('## 0. 一页结论摘要（三个命题分别独立判定）');
 push('');
 push(mdTable(['命题', '检验对象', '预注册判定结果', '核心数字'], [
     ['P-I（实验 1 / F3）', '`ffn_s1` 的 W1（写到达、读不到）是“FFN 部位写入偏置”还是“写入谱本身不足”', piVerdict,

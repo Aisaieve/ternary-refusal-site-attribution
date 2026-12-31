@@ -32,5 +32,14 @@
     "anchored_snapshot_sha256": "6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc",
     "anchored_snapshot_recoverable_from": "git tag v1.0.0 (git cat-file blob v1.0.0:reports/TECH_REPORT_CN_v5.1.md)",
     "drift_register": "reports/HASH_DRIFT_NOTES.md"
+  },
+  "wording_cleanup": {
+    "note": "After the v1.0.1 post-anchor correction the master report received a wording-only cleanup: the author self-assessment (research tier, venue fit) and one author-coined colloquial name were removed, and a terminology table (section 0.4) was added. No experiment fact, number, label, verdict, threshold, file name or field name was changed. Itemised in reports/HASH_DRIFT_NOTES.md section 7.",
+    "report_bytes_after_cleanup": 156999,
+    "report_sha256_after_cleanup": "2033a5e88c60f42b1d161c7d8fab7f0e127a0eaee0b385bac0df07b404cedf41",
+    "anchored_snapshot_sha256": "6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc",
+    "anchored_snapshot_recoverable_from": "git tag v1.0.0 (git cat-file blob v1.0.0:reports/TECH_REPORT_CN_v5.1.md)",
+    "diff_command": "git diff v1.0.6..v1.0.7 -- reports/TECH_REPORT_CN_v5.1.md",
+    "release": "v1.0.7"
   }
 }

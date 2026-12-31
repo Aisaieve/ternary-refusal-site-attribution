@@ -117,20 +117,20 @@ ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语
    The audit is **single-annotator, 1 rep**; behavioural evaluation is English-only (24+8 items), with Chinese measured only via KLD/PPL.
 4. 全部结论限定于：该全局方向、该闭式秩-1 编辑族、已扫配比路径、该模型栈。
    All claims are scoped to: this global direction, this closed-form rank-1 edit family, the swept ratio paths, and this model stack.
-5. **主报告在时间戳锚定之后经过一次勘误**，发布的是勘误版（154,129 B / `8ce00c3b…`）；锚定快照（151,794 B / `6458ce69…`）由 tag `v1.0.0` 逐字节保留，11 处差异全部为同向勘误，逐条登记在 `reports/HASH_DRIFT_NOTES.md`。
-   **The master report was corrected after the timestamp anchor**; the release carries the corrected version, while the anchored byte-exact snapshot is preserved in tag `v1.0.0`. All eleven differences are same-direction corrections, itemised in `reports/HASH_DRIFT_NOTES.md`.
+5. **主报告在时间戳锚定之后经过一次勘误与一次表述清理**，发布的是清理后的版本（156,999 B / `2033a5e8…`）；锚定快照（151,794 B / `6458ce69…`）由 tag `v1.0.0` 逐字节保留。A→C 的 11 处差异全部为同向勘误，C→D 的表述清理逐条登记在 `reports/HASH_DRIFT_NOTES.md`（§二、§七）。
+   **The master report was corrected after the timestamp anchor and then received a wording-only cleanup**; the release carries the cleaned version, while the anchored byte-exact snapshot is preserved in tag `v1.0.0`. The eleven A→C differences are same-direction corrections and the C→D wording cleanup is itemised in `reports/HASH_DRIFT_NOTES.md` (§2 and §7).
 
 ## 引用 / Citation
 
-> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.6 为占位）。
-> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.6 carries placeholders).
+> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.7 为占位）。
+> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.7 carries placeholders).
 
 ```bibtex
 @techreport{bonsai_refusal_site_attribution_2027,
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.6)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.7)}
 }
 ```
 
@@ -150,6 +150,7 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 | 伦理声明与声明适用范围落地（`ETHICS.md` + 两份报告 §14），v1.0.3 |
 | 2027-01-01 | 发布前隐私与绝对路径审计：本地用户名 61 → 0，脚本改为环境变量可移植，v1.0.4 |
 | 2027-01-01 | 本仓库 v1.0.0（GitHub + Zenodo） |
+| 2027-01-01 | 技术报告表述清理：删除作者自评与内部黑话、新增 §0.4 术语表（**不改任何数字/标签/判决**），v1.0.7 |
 
 ---
 ---
@@ -188,7 +189,7 @@ See `RELEASE_NOTES.md`. In short: the `D_eff` "falsification" is most likely a n
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.6)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.7)}
 }
 ```
 
