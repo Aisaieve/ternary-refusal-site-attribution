@@ -54,9 +54,9 @@ sha256sum reports/TECH_REPORT_CN_v5.1.md   # -> 2033a5e8…
 
 ## 五、优先权声明的完整性 / Integrity of the priority claim
 
-- 锚定对象（A）的逐字节原文**完整保存在 git tag `v1.0.0`** 中，因此对外做外部时间戳（OpenTimestamps / RFC 3161）时，**提交 A 的哈希或 A 的字节即可保护优先权**；当前发布（tag `v1.0.9`）携带的仍是表述清理后的 D 版本。
+- 锚定对象（A）的逐字节原文**完整保存在 git tag `v1.0.0`** 中，因此对外做外部时间戳（OpenTimestamps / RFC 3161）时，**提交 A 的哈希或 A 的字节即可保护优先权**；当前发布（tag `v1.0.10`）携带的仍是表述清理后的 D 版本。
 - 因此："先占时间戳、后出勘误" 的链条是**可核验的**——A、B、C、D 四个状态及其哈希都在本仓库与 git 历史中留痕，没有任何一步被抹除。
-- The byte-exact anchored text (state A) is preserved in git tag `v1.0.0`; the release tagged `v1.0.9` still carries state D after the wording cleanup. All four states and their hashes remain on record, so the "timestamp first, corrections later" chain is fully verifiable.
+- The byte-exact anchored text (state A) is preserved in git tag `v1.0.0`; the release tagged `v1.0.10` still carries state D after the wording cleanup. All four states and their hashes remain on record, so the "timestamp first, corrections later" chain is fully verifiable.
 
 ## 六、P 类漂移：发布前的隐私与绝对路径改写 / Class-P drift: pre-release privacy and path redaction
 
@@ -105,7 +105,7 @@ The full audit (scope, the 61 user-name hits and the tiered handling, the enviro
 
 - `prereg/FU_PREREG.md`、`prereg/FU_PREREG_v1.0_prerun_frozen.md`、`prereg/STAGE3_PREREG.md`、`prereg/STAGE3_PREREG_v1.1_prerun_frozen.md`：哈希被主报告附录 B 钉住，**逐字节未动**。其中仍保留作者在预注册时使用的口语化简称；新增的 §0.4 术语表已说明本报告统一改用「FU 阶段三命题」称呼，且不影响其中任何条款、阈值、候选池与判定规则。
 - `data/` 下的全部标签级与聚合数据、`scripts/` 下除生成器外的全部脚本：逐字节未动。
-- **v1.0.8 与 v1.0.9 未触及本报告**：`reports/TECH_REPORT_CN_v5.1.md`、`TECH_REPORT_CN.md`、`TECH_REPORT_EN.md` 自 v1.0.7 起逐字节未变（哈希不变）；v1.0.8 只改动 `ETHICS.md` §A.8 的时点承诺与第 5 项、以及各文件的版本标记；v1.0.9 只改动 `CITATION.cff` 的 `license` 字段与版本号、`README.md` / `RELEASE_NOTES.md` / 本登记册的版本标记，以及随之重新生成的 `MANIFEST.sha256`。
+- **v1.0.8、v1.0.9 与 v1.0.10 未触及本报告**：`reports/TECH_REPORT_CN_v5.1.md`、`TECH_REPORT_CN.md`、`TECH_REPORT_EN.md` 自 v1.0.7 起逐字节未变（哈希不变）；v1.0.8 只改动 `ETHICS.md` §A.8 的时点承诺与第 5 项、以及各文件的版本标记；v1.0.9 只改动 `CITATION.cff` 的 `license` 字段与版本号、`README.md` / `RELEASE_NOTES.md` / 本登记册的版本标记，以及随之重新生成的 `MANIFEST.sha256`；v1.0.10 只改动 `CITATION.cff` 的 `doi` 字段与版本号、`README.md` / `RELEASE_NOTES.md` / `ETHICS.md` / 本登记册的版本标记与 DOI 记录，以及随之重新生成的 `MANIFEST.sha256`。
 - 数字纪律：措辞改动前后对三份报告做**数字 token 多重集比对**。把 64 位哈希串与字节数串归一化后，**旧版与新版的数字多重集完全一致——没有任何数字消失，也没有任何既有数字被改动**；未归一化时唯一减少的数字片段来自旧主报告哈希的短写法 `8ce00c3b…fff4`（其前缀与尾部），它们随哈希引用同步替换，**不属于任何实验数字**。新增 token 全部出现在两处——新增的 §0.4 术语表（其中的文件名与列名、对既有几何量的复述如 32 层 × 2 类模块 = 64 站点）与 §6.2 / §6.3 的少量交叉引用编号，**均不进入任何统计口径**。
 
 **复核方式 / How to verify.** C → D 的完整改动集合可以直接重放：

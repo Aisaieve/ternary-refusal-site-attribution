@@ -21,6 +21,7 @@
 | v1.0.7 | **技术报告表述清理**：三份技术报告删除作者自评（研究层级、会议定位、贡献自评）与一处作者自拟的口语化简称，新增 §0.4 术语表；**未改动任何数字、标签、判决、阈值、文件名与字段名**；`prereg/` 冻结件与锚定快照逐字节不变；漂移登记见 `reports/HASH_DRIFT_NOTES.md` §七 | `v1.0.7` |
 | v1.0.8 | **Zenodo 归档触发版**：Zenodo 的 GitHub 集成只归档「在 Zenodo 中启用之后」发布的 release，且 DOI 只能在处理该 release 时生成、无法预占，因此本版本用于把 release 交给 Zenodo；同时把 `ETHICS.md` §A.8「首次公开发布前必须补齐」改为与已公开状态一致（第 1–4 项仍为占位符、投稿前补齐），并填实第 5 项（第三方复现与勘误渠道＝仓库 issue tracker）；**三份技术报告、`data/` 全部数据与 `prereg/` 冻结件逐字节未变**；DOI 将于 v1.0.9 回填 | `v1.0.8` |
 | v1.0.9 | **Zenodo 元数据修复版**：v1.0.8 的 Zenodo 归档失败（`Invalid CITATION.cff: {'license': ['Not a valid string.']}`），**未铸出任何 DOI**；根因是 Zenodo 的 GitHub 集成只接受 `CITATION.cff` 中 `license` 的**单个纯字符串**（Zenodo 源码 `zenodo_rdm/github/schemas.py` 中该字段声明为 `SanitizedUnicode()`），而本仓库原写成两项对象列表 `[{id: MIT}, {id: CC-BY-4.0}]`；本版把 `license` 改为单值 `CC-BY-4.0`（记录级单一值，覆盖 `data/`、`reports/` 与文档，`scripts/` 下的分析代码仍为 MIT，见 `LICENSE` 与 `LICENSE-DATA.md`），并把 `CITATION.cff` 的 `version` 对齐到 1.0.9；**三份技术报告、`data/` 全部数据与 `prereg/` 冻结件逐字节未变**；Zenodo DOI 回填顺延至 `v1.0.10` | `v1.0.9` |
+| v1.0.10 | **Zenodo DOI 回填**：v1.0.9 的归档成功，概念 DOI `10.5281/zenodo.25847423`、该版本 DOI `10.5281/zenodo.25847424`；本版把概念 DOI 写入 `CITATION.cff` 的 `doi` 字段、README 的 bibtex 与本文件的锚点表，**此后各版本沿用同一概念 DOI**；归档内容已与 tag `v1.0.9` 逐文件比对（284 条目 / 274 文件，0 处差异，归档内 `MANIFEST.sha256` 自校验 273/0）；同时把 `ETHICS.md` §B.8 的时点句与 §A.8 对齐（投稿前补齐）；`CITATION.cff` 的 `doi` 字段用于 GitHub 引用框与本仓库自述，Zenodo 的归档元数据取自 release 本身（CFF 的 `doi` 不进入记录元数据）；**三份技术报告、`data/` 全部数据与 `prereg/` 冻结件逐字节未变** | `v1.0.10` |
 
 > **勘误（v1.0.8 归档失败与 DOI 回填顺延）/ Correction (v1.0.8 archive failure and the deferred DOI backfill):** v1.0.8 发布后 Zenodo 收到 release 事件但**归档失败**（Zenodo 面板显示 Failed，错误为 `Invalid CITATION.cff: {'license': ['Not a valid string.']}`），**该版本没有铸出任何 DOI**，因此 v1.0.8 行末「DOI 将于 v1.0.9 回填」的计划未按期发生。根因与修复见 v1.0.9 行；Zenodo DOI 回填改至 `v1.0.10`。**v1.0.8 行文字按既定纪律保留原样、不回改**，更正记于本行。
 
@@ -50,6 +51,7 @@
 | 匹配选择冻结 JSON | SHA-256 `a150fc419bcdd237ad61561e68f6cba44436bc32420d889a04fad666387d4459` |
 | exp2 选层 JSON | SHA-256 `8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12` |
 | `w_GS` 冻结探针 | SHA-256 `3e911d6aec6b709c1522564a48538b6bd8f264e7d4ca47387aa42a2cd3fab507` |
+| Zenodo 归档（v1.0.9 源码树）/ archived deposit of the v1.0.9 source tree | 概念 DOI `10.5281/zenodo.25847423` · 版本 DOI `10.5281/zenodo.25847424` · 归档文件 `Aisaieve/ternary-refusal-site-attribution-v1.0.9.zip` 1,387,802 B · md5 `b79f553c19ddcbda4a223a4ae89045c2` · 记录发布日 2026-12-31（UTC，取自 release 本身；仓库变更记录写的 2027-01-01 是 Asia/Shanghai 历日，二者指同一时刻） |
 
 本仓库全部文件的 SHA-256 清单见 `MANIFEST.sha256`（随 tag v1.0.0 一起冻结）。
 
@@ -87,7 +89,8 @@ git push -u origin main --tags
 
 # (2) Zenodo：github.com 设置页 → "Zenodo" 授权；随后在 GitHub 打 tag/release，Zenodo 自动生成 DOI
 #     回填：README.md 的 bibtex、RELEASE_NOTES.md 的锚点表、CITATION.cff 的 doi 字段
-#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.10 -m "DOI backfill"
+#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.11 -m "DOI backfill"
+#     注：本仓库已在 v1.0.10 完成回填（概念 DOI 10.5281/zenodo.25847423）；上述步骤只在概念 DOI 变更或首次回填时需要
 
 # (3) arXiv：Overleaf → "Submit to arXiv"；cs.CL（cs.LG 备选）
 #     注意：新账号可能需要 endorsement（见 README 说明）；投稿内容按方法层面描述，正文不放可操作细节
@@ -109,5 +112,5 @@ git push -u origin main --tags
 
 ## 8. 引用 / Citation
 
-见 `README.md` 与 `CITATION.cff`。Zenodo DOI 在首次公开后回填（当前为占位 `10.5281/zenodo.XXXXXXX`）。
+见 `README.md` 与 `CITATION.cff`。Zenodo DOI 已回填：概念 DOI `10.5281/zenodo.25847423`（版本之间不变）；v1.0.9 的归档版本 DOI 为 `10.5281/zenodo.25847424`。预印本 DOI 待投稿后回填。
 

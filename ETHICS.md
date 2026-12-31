@@ -253,7 +253,7 @@ The full register is report §10 (10 deviation entries) and §5.3 (scope limits 
 | Author contact and complaints channel | 【TO BE COMPLETED BY THE AUTHORS】 |
 | Third-party reproduction and corrections channel | 【TO BE COMPLETED BY THE AUTHORS: the repository issue tracker is recommended】 |
 
-**Note**: these five entries are facts only the authors can supply; **no automated process filled them in**, so they remain explicit placeholders. They must be completed before the first public release (i.e. before the Zenodo DOI is back-filled).
+**Note**: this repository has been public since v1.0.6. Item 5 (the third-party reproduction and corrections channel) points to the verifiable repository issue tracker and is filled in. Items 1-4 (funding, conflicts of interest, ethics-committee review status, author contact and complaints channel) are facts only the authors can supply; **no automated process filled them in**, so they remain explicit placeholders and **will be completed before submission**.
 
 ### B.9 Compliance checklist
 

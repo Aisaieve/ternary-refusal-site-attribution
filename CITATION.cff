@@ -5,8 +5,9 @@ type: software
 authors:
   - name: "Bonsai Refusal Editing Project"
 repository-code: "https://github.com/AisaiEve/ternary-refusal-site-attribution"
+doi: "10.5281/zenodo.25847423"
 license: "CC-BY-4.0"
-version: "1.0.9"
+version: "1.0.10"
 date-released: "2027-01-01"
 keywords:
   - refusal-direction

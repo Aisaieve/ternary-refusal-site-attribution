@@ -122,15 +122,15 @@ ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语
 
 ## 引用 / Citation
 
-> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.9 为占位）。
-> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.9 carries placeholders).
+> Zenodo DOI 已回填：概念 DOI `10.5281/zenodo.25847423`（版本之间不变，始终指向最新归档版本）；预印本 DOI 待投稿后回填。
+> The Zenodo DOI is back-filled: concept DOI `10.5281/zenodo.25847423` (stable across versions, always resolves to the newest archived version). The preprint DOI is back-filled after submission.
 
 ```bibtex
 @techreport{bonsai_refusal_site_attribution_2027,
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.9)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.25847423 (concept DOI; v1.0.9 archive: 10.5281/zenodo.25847424)}
 }
 ```
 
@@ -153,6 +153,7 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 | 技术报告表述清理：删除作者自评与内部黑话、新增 §0.4 术语表（**不改任何数字/标签/判决**），v1.0.7 |
 | 2027-01-01 | Zenodo 归档触发版：`ETHICS.md` §A.8 时点承诺与已公开状态对齐、第 5 项填实（issue tracker），v1.0.8 |
 | 2027-01-01 | Zenodo 元数据修复版：`CITATION.cff` 的 `license` 改为 Zenodo 可接受的单值字符串（`CC-BY-4.0`，记录级单一值）；v1.0.8 的归档因该字段失败、未铸出 DOI，本版重新触发归档，v1.0.9 |
+| 2027-01-01 | Zenodo DOI 回填：概念 DOI `10.5281/zenodo.25847423` 写入 `CITATION.cff`、README 与发布说明（v1.0.9 的归档版本 DOI 为 `10.5281/zenodo.25847424`，归档内容与 tag `v1.0.9` 逐文件比对无差异），v1.0.10 |
 
 ---
 ---
@@ -191,7 +192,7 @@ See `RELEASE_NOTES.md`. In short: the `D_eff` "falsification" is most likely a n
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.9)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.25847423 (concept DOI; v1.0.9 archive: 10.5281/zenodo.25847424)}
 }
 ```
 
