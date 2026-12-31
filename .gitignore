@@ -1,0 +1,12 @@
+# scratch / large binaries
+*.bin
+*.safetensors
+*.gguf
+node_modules/
+*.log
+
+# raw generations are never committed (labels/aggregates only)
+**/eval_*.jsonl
+results/quality/
+results/quality_audit/
+logs/

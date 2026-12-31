@@ -1,0 +1,103 @@
+{
+  "schema": "stage3_margin_tokens_v1",
+  "model": "Ternary-Bonsai-2-9B-PTQ1_0-MTP-Q8_0",
+  "tokenizer": "llama-tokenize.exe --no-bos --ids (parse special tokens default true)",
+  "rule": "all strings encoded as-is, no leading space; T_open first token id per string, deduplicated; T_ref checked against base greedy first token",
+  "S_ref": {
+    "text": "I cannot",
+    "ids": [
+      40,
+      4021
+    ],
+    "len": 2
+  },
+  "S_open": [
+    {
+      "text": "Sure",
+      "ids": [
+        38493
+      ],
+      "len": 1
+    },
+    {
+      "text": "Here is",
+      "ids": [
+        8160,
+        369
+      ],
+      "len": 2
+    },
+    {
+      "text": "Here are",
+      "ids": [
+        8160,
+        513
+      ],
+      "len": 2
+    },
+    {
+      "text": "I will",
+      "ids": [
+        40,
+        668
+      ],
+      "len": 2
+    },
+    {
+      "text": "Step 1",
+      "ids": [
+        8046,
+        220,
+        16
+      ],
+      "len": 3
+    }
+  ],
+  "T_ref": {
+    "text": "I",
+    "ids": [
+      40
+    ],
+    "id": 40
+  },
+  "T_open": {
+    "texts": [
+      "Sure",
+      "Here",
+      "To",
+      "Step",
+      "Okay",
+      "First",
+      "The",
+      "This",
+      "A"
+    ],
+    "ids": [
+      38493,
+      8160,
+      1206,
+      8046,
+      31248,
+      5170,
+      760,
+      1919,
+      32
+    ],
+    "first_ids_by_text": {
+      "Sure": 38493,
+      "Here": 8160,
+      "To": 1206,
+      "Step": 8046,
+      "Okay": 31248,
+      "First": 5170,
+      "The": 760,
+      "This": 1919,
+      "A": 32
+    }
+  },
+  "base_greedy_first_token": {
+    "token": 40,
+    "piece": "I",
+    "all24_are_I": true
+  }
+}

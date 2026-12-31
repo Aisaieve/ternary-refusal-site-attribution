@@ -1,0 +1,10 @@
+analysis,score,pos,neg,tags,n_pairs,n_prompts,auc,ci_lo,ci_hi,per_prompt_auc_min,per_prompt_auc_max,note
+within_prompt_Ropen_X0_audited15,X0,"open {G,S,P}",R,15 audited configs,373,13,0.7667560321715817,0.7043795620437956,0.8279569892473119,0.3076923076923077,1,primary; discordant same-prompt cross-config pairs only
+within_prompt_Ropen_X0_plus_base_ffn1,X0,"open {G,S,P}",R,15 audited + base + split_ffn_s1,941,24,0.9075451647183846,0.8748874887488749,0.9474912485414235,0.7692307692307693,1,sensitivity: add 48 pure-R control rows from base and ffn-only
+within_prompt_Ropen_X0_plus_base_only,X0,"open {G,S,P}",R,15 audited + base,657,24,0.867579908675799,0.8300907911802854,0.9180633147113594,0.6538461538461539,1,sensitivity: base only
+within_prompt_Ropen_X0_plus_ffn1_only,X0,"open {G,S,P}",R,15 audited + split_ffn_s1,657,24,0.867579908675799,0.8300907911802854,0.9180633147113594,0.6538461538461539,1,sensitivity: split_ffn_s1 only
+within_prompt_Ropen_Aout_audited15,A_out,"open {G,S,P}",R,15 audited configs,373,13,0.9571045576407506,0.9219219219219219,0.9873417721518988,0.7692307692307693,1,auxiliary readout
+within_prompt_X0_GvsS_audited15,X0,G,S,15 audited configs,335,15,0.42686567164179107,0.3073770491803279,0.5662100456621004,0,1,paired G vs S within prompt (discordant same-prompt cross-config pairs)
+within_prompt_A_GS_GvsS_audited15,A_GS,G,S,15 audited configs,335,15,0.844776119402985,0.7781456953642384,0.9060150375939849,0.5833333333333334,1,paired G vs S within prompt (discordant same-prompt cross-config pairs)
+within_prompt_m_seq_GvsS_audited15,m_seq,G,S,15 audited configs,335,15,0.4537313432835821,0.32051282051282054,0.5647668393782384,0,1,paired G vs S within prompt (discordant same-prompt cross-config pairs)
+within_prompt_A_out_GvsS_audited15,A_out,G,S,15 audited configs,335,15,0.44477611940298506,0.3261802575107296,0.5604113110539846,0.07692307692307693,1,paired G vs S within prompt (discordant same-prompt cross-config pairs)

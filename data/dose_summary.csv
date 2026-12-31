@@ -1,0 +1,8 @@
+group,n,min_D_param,min_D_param_config,min_D_F,min_D_F_config,min_D_write,min_D_write_config,strict_min_D_param,strict_min_D_param_config,strict_min_D_F,strict_min_D_F_config,strict_min_D_write,strict_min_D_write_config
+full,7,172.8,ours_s135,94.22406,ours_s135,87.7446,ours_s135,,,,,,
+no_ffn (attn+ssm),12,76,joint_a5_s15,78.2498,joint_a5_s15,52.1925,joint_a5_s15,76,joint_a5_s15,78.2498,joint_a5_s15,52.1925,joint_a5_s15
+no_ssm (attn only),11,,,,,,,,,,,,
+no_attn (ssm+ffn),3,,,,,,,,,,,,
+ssm only,18,,,,,,,,,,,,
+ffn only,4,,,,,,,,,,,,
+no_ssm (attn+ffn),1,,,,,,,,,,,,

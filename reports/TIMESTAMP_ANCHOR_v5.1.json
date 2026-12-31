@@ -1,0 +1,26 @@
+{
+  "version": "v5.1",
+  "anchor_design_and_results_local": "2027-01-01T00:26:21.357+08:00",
+  "anchor_design_and_results_utc": "2026-12-31T16:26:21.357Z",
+  "anchor_unix_seconds": 1798734381,
+  "report_finalized_local_approx": "2027-01-01T00:30:10+08:00",
+  "report_finalized_utc_iso": "2026-12-31T16:30:28.650Z",
+  "report_file": "TECH_REPORT_CN.md",
+  "report_bytes": 151794,
+  "report_sha256": "6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc",
+  "note": "report_sha256 computed over exact final bytes of report_file (identical to finalSha below)",
+  "report_final_sha256_verified": true,
+  "v5_0_backup": {
+    "file": "TECH_REPORT_CN_v50_backup.md",
+    "bytes": 104880,
+    "sha256": "108a23740402ae4ae9fed2e7de1f8df2ee6f30c4f884d387fc28a6427d3a379e"
+  },
+  "stage4_frozen_anchors": {
+    "FU_PREREG_frozen_prefix_bytes": 46024,
+    "FU_PREREG_frozen_prefix_sha256": "89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589",
+    "stage4_audit_labels_csv_sha256": "dfc8b3976b2f81a6798bbcac8c701299fcdc7aceecc38ee10d5eb40d6627b529",
+    "match_selection_frozen_json_sha256": "a150fc419bcdd237ad61561e68f6cba44436bc32420d889a04fad666387d4459",
+    "exp2_selected_layers_json_sha256": "8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12"
+  },
+  "scope_statement": "Anchors completed Stage 4 FU results AND pre-experiment cross-architecture float universality design (incl. Qwen3-1.7B attn-only mutually exclusive predictions A/B and BF16 GGUF feasibility audit). Float editing experiments had NOT been run at anchor time."
+}

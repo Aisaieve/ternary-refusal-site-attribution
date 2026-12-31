@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack"
+message: "If you use this artifact, please cite the associated technical report and the Zenodo DOI."
+type: software
+authors:
+  - name: "Bonsai Refusal Editing Project"
+repository-code: "https://github.com/<your-account>/bonsai-refusal-site-attribution"
+license:
+  - id: "MIT"
+  - id: "CC-BY-4.0"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - refusal-direction
+  - model-editing
+  - low-bit
+  - ternary-quantization
+  - mechanistic-interpretability
+  - evaluation-metrics
+abstract: >-
+  Pre-registrations, label-level audit data, mechanism verdicts, layer-wise coordinates and all
+  analysis scripts for the study of refusal removal in a PTQ1_0 ternary residual stack. The central
+  result is that the effectiveness of a refusal-removing write is determined by where it lands, not by
+  how much is written along the refusal axis: under strictly write-matched controls, FFN-family writes
+  open 0/24 while attention/SSM-family writes open 20/24. A 360-row per-item manual audit further shows
+  that regex-based compliance counts overstate substantive compliance by 6-20 items per configuration.

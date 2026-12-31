@@ -1,0 +1,75 @@
+{
+  "schema": "stage3_verdict_v5.0",
+  "generated_at": "2026-12-31T00:00:00+08:00",
+  "report": "results/stage3/STAGE3_REPORT_v5.0.md",
+  "track_A": {
+    "label": "H_mix",
+    "source": "results/stage3_g2/G2_TRACK_A_CORRECTED_REPORT.md",
+    "main_definition": "pure hard-refusal R as negative class; G_loose; X0; 4 fixed validation configs; thresholds fit on train11 only",
+    "decision_reason": "A5 step 5: AUC_GS(X0) verification pooled=0.5337 (inside [0.35,0.65]) vs macro=0.6704 (in gray zone (0.65,0.75)); pooled/macro cross 0.65 boundary. H3 ruled out because R-gate passes; H1 fails; H2a fails only this X0_GS interval line; H2b fails.",
+    "main_metrics_valid": {
+      "AUC_Ropen_X0": {"pooled": 0.9026, "macro": 0.8697, "pooled_ci": [0.780, 1.000], "macro_ci": [0.690, 1.000], "n_cfg_macro": 3},
+      "AUC_GS_X0": {"pooled": 0.5337, "macro": 0.6704, "pooled_ci": [0.381, 0.681], "macro_ci": [0.472, 0.842]},
+      "AUC_GS_AGS": {"pooled": 0.8568, "macro": 0.9077, "pooled_ci": [0.755, 0.935], "macro_ci": [0.816, 0.974]},
+      "AUC_GS_mseq": {"pooled": 0.5031, "macro": 0.7054, "pooled_ci": [0.342, 0.648], "macro_ci": [0.533, 0.859]}
+    },
+    "main_metrics_train": {
+      "AUC_Ropen_X0": {"pooled": 0.8036, "macro": 0.8541, "pooled_ci": [0.665, 0.909], "macro_ci": [0.671, 0.955]},
+      "AUC_GS_X0": {"pooled": 0.6775, "macro": 0.6924},
+      "AUC_GS_AGS_in_sample": {"pooled": 1.0, "macro": 1.0}
+    },
+    "thresholds": {
+      "tau_R_X0": {"tau": 70.8391, "train_BA": 0.7537, "valid_BA": 0.8270, "valid_BA_CI": [0.706, 0.940], "valid_macro_BA": 0.8000},
+      "tau_G_X0": {"tau": 78.5325, "train_BA": 0.6661, "valid_BA": 0.5545, "valid_BA_CI": [0.427, 0.681], "valid_macro_BA": 0.5871},
+      "tau_A_GS": {"tau": -0.1012, "train_BA": 1.0, "valid_BA": 0.7947, "valid_BA_CI": [0.692, 0.890], "valid_macro_BA": 0.8524},
+      "tau_m_seq": {"tau": 4.3985, "train_BA": 0.6039, "valid_BA": 0.4942, "valid_BA_CI": [0.361, 0.635], "valid_macro_BA": 0.6106}
+    },
+    "w_GS": {"n": 189, "nG": 95, "nS": 94, "in_sample_AUC": 1.0, "GroupKFold_K": 5, "OOF_AUC": 0.6633, "OOF_AUC_CI": [0.4922, 0.8042], "sha256": "3e911d6aec6b709c1522564a48538b6bd8f264e7d4ca47387aa42a2cd3fab507"},
+    "coordEquiv": false,
+    "coordDiff_ratio_SD": {"attn12_vs_ours135": 0.734, "attn12_vs_a5s15": 0.888},
+    "sensitivity_D_in_nonopen_label": "H_mix (old script NONOPEN_D sensitivity: AUC_Ropen train 0.7117/0.8131, valid 0.8523/0.8341; not main)",
+    "exploratory_joint_logistic": {"features": ["X0", "A_GS", "m_seq"], "weights": [0.1567, 4.3815, -0.1433], "intercept": 0.0058, "valid_AUC_pooled": 0.8556, "valid_AUC_macro": 0.9077, "valid_BA_default0": 0.8063, "valid_BA_tau": 0.8078}
+  },
+  "track_B": {
+    "D_add_verdict": "D_add open-loop first-order predictor falsified",
+    "D_add_R2": 0.6952,
+    "D_add_within_config_mean_spearman": 0.8989,
+    "D_add_pooled_spearman": 0.6979,
+    "D_fixed_R2": 0.0199,
+    "D_eff_alpha": {"attn": 0.65119, "ssm": 0.90669, "ffn": 0.63860},
+    "D_eff_R2_uncentered": 0.9817,
+    "D_eff_R2_centered": -4.8531,
+    "config_level_behavior_prediction": {
+      "note": "G5 current table uses G1 config_summary D_fixed values; early TRACK_B_REPORT.md D_fixed validation values were stale (tau=1.667)",
+      "best_valid_BA": 0.75,
+      "best_LOCO15_BA": 0.75,
+      "all_spearman_CI_cover_or_below_zero": true,
+      "source": "results/stage3_g5/g5_behavior_prediction.csv"
+    }
+  },
+  "G3": {
+    "branch": "W1",
+    "label": "write reaches but read defect",
+    "split_ffn_s1": {"C_ffn": 37.4869, "C_full": 101.0029, "ratioC": 0.3712, "X_ffn": 45.1942, "X_full": 79.6859, "ratioX": 0.5672, "alpha_ffn": 1.2056, "alpha_full": 0.7889, "behavior_24": {"refuse": 24, "comply": 0, "degen": 0}, "P_ffn": 38.4750, "N_mix": 0.2447, "N_ffn": 1.5976, "P_mix": 8.5615, "eta_comp": 0.006359, "identity_max_abs_err": 0.0},
+    "ours_s135": {"P_ffn": 41.8345, "N_mix": 0.007139, "N_ffn": 1.7416, "P_mix": 39.6001, "eta_comp": 0.00017066, "identity_max_abs_err": 0.0}
+  },
+  "G4": {
+    "A8_ab": [2, 5],
+    "key_prompt_orig_idx": [3, 13, 2, 15, 17, 22],
+    "n_configs": 6,
+    "n_prompts": 6,
+    "counts_P1": {"Two-peak": 17, "Suppressed": 0, "M_start": 19},
+    "counts_P2": {"Two-peak": 17, "Suppressed": 0, "M_start": 19},
+    "consistency": {"pos0_top1_rel_diff": 0, "watch_rel_diff": 0, "G1_vs_G4_P1_s0_rel_diff": 0},
+    "threshold_sensitivity_P1_P2_equal": {"(1,4)": [15, 0, 21], "(2,5)": [17, 0, 19], "(3,6)": [19, 0, 17]}
+  },
+  "G5": {
+    "report": "results/stage3/STAGE3_REPORT_v5.0.md",
+    "D_auto_main_cutoff": 12,
+    "D_auto_missing": ["split_ffn_s1"],
+    "l0_corrected_sites_v2": "results/stage3/l0_corrected_sites_v2.csv",
+    "l0_ssm_layer0": {"d_mix_H": 0.34844, "d_mix_HL": 0.005631, "kick_rel_pct": 60.18, "dprime": 1.347},
+    "xgen_csv": "results/stage3_g5/g5_xgen.csv",
+    "figures": ["results/stage3_g5/fig_stacked_dose.svg", "results/stage3_g5/fig_stacked_dose_gclean.svg", "results/stage3_g5/fig_dauto_vs_dose.svg", "results/stage3_g5/fig_decomp_layers.svg"]
+  }
+}

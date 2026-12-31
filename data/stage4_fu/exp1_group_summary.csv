@@ -1,0 +1,14 @@
+group,nConfigs,tags,mean_d_prof,G_loose_sum,G_clean_sum,P_sum,S_sum,R_sum,D_sum,pooled_Ropen_ratio,mean_config_Ropen_ratio
+target_split_ffn_s1,1,split_ffn_s1,0,0,0,0,0,24,0,0,0
+M_fixed_all,3,full_s050;full_s055;ssm_s12,0.5734550003788611,3,3,0,5,64,0,0.1111111111111111,0.1111111111111111
+M_fixed_zeroFFN,1,ssm_s12,0.8452130564042615,1,1,0,2,21,0,0.125,0.125
+M_fixed_withFFN,2,full_s050;full_s055,0.43757597236616097,2,2,0,3,43,0,0.10416666666666667,0.10416666666666666
+all_fixed_zeroFFN,17,ssm_s12;ssm_s13;attn_s38;attn_s44;ssm_s16;ours_joint_a6_s20_top5;split_ssm_s25;ours_joint_a4_s15;split_attn_s8;ours_joint_a5_s15;ssm_s28;ours_joint_a4_s20;ours_joint_a6_s15;ours_joint_a5_s20;ours_joint_a6_s20;split_attn_s12;split_attn_s1653,2.062567218434247,105,102,8,132,142,21,0.6330749354005168,0.6470588235294118
+all_fixed_withFFN,9,full_s050;full_s055;ffn_s2;full_s075;full_s100;ours_ssmffn_a135_s135;ours_s125;ours_s135;ssm25_ffn135,1.3959049688729577,49,49,8,39,116,4,0.4528301886792453,0.462037037037037
+attn主导_zeroFFN,5,attn_s38;attn_s44;split_attn_s8;split_attn_s12;split_attn_s1653,2.0842393811812405,17,15,2,40,45,16,0.5673076923076923,0.6133333333333334
+ssm主导_zeroFFN,5,ssm_s12;ssm_s13;ssm_s16;split_ssm_s25;ssm_s28,1.5493289614584316,12,11,2,27,75,4,0.35344827586206895,0.37
+attn_ssm混合_zeroFFN,7,ours_joint_a6_s20_top5;ours_joint_a4_s15;ours_joint_a5_s15;ours_joint_a4_s20;ours_joint_a6_s15;ours_joint_a5_s20;ours_joint_a6_s20,2.4136858571691198,76,76,4,65,22,1,0.8682634730538922,0.869047619047619
+fixed_zeroFFN_dprof_le_0.20,0,,,0,0,0,0,0,0,,
+fixed_zeroFFN_dprof_le_0.30,0,,,0,0,0,0,0,0,,
+synth_syn_mix_best_profileMatched=false,1,syn_mix_best,4.651376176232819,0,0,0,0,0,24,,0
+synth_syn_attn_best_profileMatched=false,1,syn_attn_best,1.584534623847608,3,3,1,4,16,0,0.3333333333333333,0.3333333333333333

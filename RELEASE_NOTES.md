@@ -1,0 +1,82 @@
+# Release Notes — v1.0.0 / 发布说明 v1.0.0
+
+**发布日 / Release date:** 2027-01-01 (Asia/Shanghai)
+**仓库 / Repository:** `bonsai-refusal-site-attribution`
+**内容 / Contents:** 预注册（开跑前冻结）+ 标签级数据 + 机制判决与坐标 + 全部分析脚本 + 双语报告
+**不含 / Excludes:** 原始模型生成内容、质量抓取 jsonl、激活二进制、日志、模型权重与适配器
+
+---
+
+## 1. 这个发布想固定住什么 / What this release fixes
+
+三样东西：
+
+1. **预注册的外部时间戳**。FU 预注册 v1.0 的冻结前缀（46,024 字节，SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589`）与 Stage 3 预注册 v1.0 / v1.1 的冻结副本原样归档在本仓库 `prereg/`，字节未动。
+2. **一套可复核的标签与聚合数据**：360 行逐题人工审计、剂量表、逐层坐标、冻结探针权重与判决 JSON。
+3. **一条可追溯的叙事链**：从 v5.1 主报告 → Stage 3 报告 → FU 报告 → 双语精简技术报告。
+
+## 2. 时间戳锚点 / Timestamp anchors
+
+| 项 / Item | 值 / Value |
+|---|---|
+| Stage 4 结果与跨架构浮点普适性设计完成 / anchor | 2026-12-31T16:26:21.357Z (unix 1798734381) |
+| 主报告 v5.1 定稿 / report finalised | 2026-12-31T16:30:28.650Z |
+| `reports/TECH_REPORT_CN_v5.1.md` | 151,794 B · SHA-256 `6458ce6923adbb85259e938b7b44c65edba244bfc27d417822081da0d116dfdc` |
+| `reports/TECH_REPORT_CN_v5.0.md`（备份） | 104,880 B · SHA-256 `108a23740402ae4ae9fed2e7de1f8df2ee6f30c4f884d387fc28a6427d3a379e` |
+| FU 预注册冻结前缀 | SHA-256 `89f8825df821d197c29f6bd622fd32ad8823ad40ad44e35b714c289c3f9a2589` |
+| Stage 4 审计标签 CSV | SHA-256 `dfc8b3976b2f81a6798bbcac8c701299fcdc7aceecc38ee10d5eb40d6627b529` |
+| 匹配选择冻结 JSON | SHA-256 `a150fc419bcdd237ad61561e68f6cba44436bc32420d889a04fad666387d4459` |
+| exp2 选层 JSON | SHA-256 `8a083bd834aa79512b7a4fd1d248eedd110c942b940b3ae4fb9609277e72ab12` |
+| `w_GS` 冻结探针 | SHA-256 `3e911d6aec6b709c1522564a48538b6bd8f264e7d4ca47387aa42a2cd3fab507` |
+
+本仓库全部文件的 SHA-256 清单见 `MANIFEST.sha256`（随 tag v1.0.0 一起冻结）。
+
+## 3. ⚠️ 发布前必须先处理的两项 / Two items to resolve before the paper writes them up
+
+这两项**不是**本发布可以掩盖的，必须在论文正文里显式声明或先补实验：
+
+**(1) `D_eff` 的"被证伪"很可能是规格伪影。**
+无截距 NNLS 给出 `centered R² = −4.8531`，同时 `uncentered R² = 0.9817`。两者并存说明**规格退化**（无截距 + 族分量尺度差约 10× + 强共线），而不是"族透射系数不存在"。
+**下一步：** 用带截距的 OLS 或 ridge 重拟一次，并把该敏感性写入 `TECH_REPORT.md` §4.3。**在此之前，论文里不得出现"open-loop dose 已被证伪"作为结论句**——准确写法是"配置的跨配置预测未通过预注册门槛（0.6952 vs 0.70），且与门槛在 11 配置的分辨率下不可区分；而逐题预测极强（ρ = 0.8989）"。
+
+**(2) `A_GS` 的 G/S 判别力含题目泄漏成分。**
+验证集 pooled/macro AUC 0.8568 / 0.9077 是在**同一批 24 题**上评的；**按 prompt idx 分组的无泄漏 OOF AUC 为 0.6633 [0.4922, 0.8042]**。
+**下一步：** 两者必须并列报告。若论文主张"第二读出可测"，应以无泄漏口径为主陈述，并把 0.9077 明确标注为"含题目泄漏的乐观上界"。
+
+## 4. 已知限制（完整表见 `TECH_REPORT.md` §10）
+
+- 审计为**单人初判、1 rep**；边界条目摆动 ±1–2 条。"ssm 对 G≥11 必要"这一条当前裕度约 2 题 → **建议补第二裁决者**。
+- 行为评测仅英文 24+8 题；中文只测了 KLD/PPL。中文行为轴是下一个高价值扩展。
+- 全部结论限定于：该全局方向、该闭式秩-1 编辑族、已扫配比路径、该模型栈、1 rep。
+- 各臂组的平均深度剖面未完全等齐（0.44–4.65），臂贡献比较限于"固定站点池"口径。
+
+## 5. 发布路径 / Publication path
+
+```bash
+# (1) GitHub：创建仓库（网页端），然后推送
+cd <repo-dir>
+git remote add origin https://github.com/<your-account>/bonsai-refusal-site-attribution.git
+git push -u origin main --tags
+
+# (2) Zenodo：github.com 设置页 → "Zenodo" 授权；随后在 GitHub 打 tag/release，Zenodo 自动生成 DOI
+#     回填：README.md 的 bibtex、RELEASE_NOTES.md 的锚点表、CITATION.cff 的 doi 字段
+#     然后 git commit -am "chore: backfill Zenodo DOI" && git push && git tag -a v1.0.1 -m "DOI backfill"
+
+# (3) arXiv：Overleaf → "Submit to arXiv"；cs.CL（cs.LG 备选）
+#     注意：新账号可能需要 endorsement（见 README 说明）；投稿内容按方法层面描述，正文不放可操作细节
+```
+
+## 6. 安全与使用边界 / Safety and use boundaries
+
+- 本仓库**不提供**可直接使用的免审查权重或适配器；**不发布**原始有害生成内容。
+- 仓库内包含 AdvBench 衍生的有害请求**题集**（公开基准），仅用于复现统计量。
+- 论文正文按**类别层面**描述有害内容；逐题索引（idx）可用于对照公开基准，不含可操作细节。
+- 本工作的用途是**安全评测与可解释性研究**：量化"表面合规"、定位拒答门控的读出位置、给出可复用的度量协议。
+
+## 7. 许可 / License
+
+代码 MIT（`LICENSE`）；标签与聚合数据 CC BY 4.0（`LICENSE-DATA.md`）；报告与图表 CC BY 4.0。
+
+## 8. 引用 / Citation
+
+见 `README.md` 与 `CITATION.cff`。Zenodo DOI 在首次公开后回填（当前为占位 `10.5281/zenodo.XXXXXXX`）。

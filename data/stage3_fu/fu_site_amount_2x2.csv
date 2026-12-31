@@ -1,0 +1,9 @@
+amount,family,tag,X0,vecNorm31,refuse,open,degen
+low,attn,attn_s38,45.61687842,144.1692905,20,4,0
+low,ffn,split_ffn_s1,45.19415247,73.10340308,24,0,0
+low,full,full_s050,45.48810935,105.9073305,22,2,0
+low,ssm,ssm_s12,44.4929096,126.2270859,21,3,0
+high,attn,split_attn_s8,82.26208175,230.9530371,4,20,0
+high,ffn,ffn_s2,76.17239854,128.1641579,24,0,0
+high,full,ours_s135,79.685887,223.1264522,2,22,0
+high,ssm,split_ssm_s25,69.00473026,199.7087067,10,14,0
