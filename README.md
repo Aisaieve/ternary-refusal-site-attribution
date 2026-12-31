@@ -1,4 +1,7 @@
-# bonsai-refusal-site-attribution
+# ternary-refusal-site-attribution
+
+> 本仓库是预印本《Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack》的可复现 artifact；权威主记录是 `reports/TECH_REPORT_CN_v5.1.md`（中文主报告 v5.1）。
+> This repository is the reproducible artifact of the preprint “Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack”; the authoritative master record is `reports/TECH_REPORT_CN_v5.1.md`.
 
 > **在本报告的低比特（PTQ1_0 三值）残差栈上，拒答移除的有效性不能由单一“写入量”解释；在受测编辑臂内，逐层写入谱与读出通路是更强的解释因素，而 `X0` 仍是相关的近似排序量、但不是充分统计量。**
 > **In the low-bit (PTQ1_0 ternary) residual stack studied here, refusal removal is not explained by a single "write amount": layered write spectrum and readout pathway are stronger explanatory factors in the tested edit arms, while X0 remains a relevant approximate ranker, not a sufficient statistic.**
@@ -119,15 +122,15 @@ ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语
 
 ## 引用 / Citation
 
-> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.0 为占位）。
-> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.0 carries placeholders).
+> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.5 为占位）。
+> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.5 carries placeholders).
 
 ```bibtex
 @techreport{bonsai_refusal_site_attribution_2027,
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.0)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.5)}
 }
 ```
 
@@ -185,7 +188,7 @@ See `RELEASE_NOTES.md`. In short: the `D_eff` "falsification" is most likely a n
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.0)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.5)}
 }
 ```
 

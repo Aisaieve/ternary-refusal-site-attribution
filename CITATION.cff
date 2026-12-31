@@ -4,11 +4,11 @@ message: "If you use this artifact, please cite the associated technical report 
 type: software
 authors:
   - name: "Bonsai Refusal Editing Project"
-repository-code: "https://github.com/<your-account>/bonsai-refusal-site-attribution"
+repository-code: "https://github.com/<your-account>/ternary-refusal-site-attribution"
 license:
   - id: "MIT"
   - id: "CC-BY-4.0"
-version: "1.0.0"
+version: "1.0.5"
 date-released: "2027-01-01"
 keywords:
   - refusal-direction
