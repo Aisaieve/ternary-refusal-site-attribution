@@ -8,7 +8,7 @@ repository-code: "https://github.com/AisaiEve/ternary-refusal-site-attribution"
 license:
   - id: "MIT"
   - id: "CC-BY-4.0"
-version: "1.0.7"
+version: "1.0.8"
 date-released: "2027-01-01"
 keywords:
   - refusal-direction

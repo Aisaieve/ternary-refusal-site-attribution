@@ -19,6 +19,7 @@
 | v1.0.5 | 仓库名定稿为 `ternary-refusal-site-attribution`（README 标题、CITATION.cff、发布说明与本地目录同步）；预印本标题不变，README 首行给出仓库↔预印本对应关系 | `v1.0.5` |
 | v1.0.6 | 回填发布身份：仓库地址定为 `github.com/AisaiEve/ternary-refusal-site-attribution`，`CITATION.cff` 版本对齐到 1.0.6；Zenodo DOI 回填标签顺延至 `v1.0.7` | `v1.0.6` |
 | v1.0.7 | **技术报告表述清理**：三份技术报告删除作者自评（研究层级、会议定位、贡献自评）与一处作者自拟的口语化简称，新增 §0.4 术语表；**未改动任何数字、标签、判决、阈值、文件名与字段名**；`prereg/` 冻结件与锚定快照逐字节不变；漂移登记见 `reports/HASH_DRIFT_NOTES.md` §七 | `v1.0.7` |
+| v1.0.8 | **Zenodo 归档触发版**：Zenodo 的 GitHub 集成只归档「在 Zenodo 中启用之后」发布的 release，且 DOI 只能在处理该 release 时生成、无法预占，因此本版本用于把 release 交给 Zenodo；同时把 `ETHICS.md` §A.8「首次公开发布前必须补齐」改为与已公开状态一致（第 1–4 项仍为占位符、投稿前补齐），并填实第 5 项（第三方复现与勘误渠道＝仓库 issue tracker）；**三份技术报告、`data/` 全部数据与 `prereg/` 冻结件逐字节未变**；DOI 将于 v1.0.9 回填 | `v1.0.8` |
 
 > **勘误（v1.0.7 提交信息）/ Correction to the v1.0.7 commit message:** 该提交信息中 "apart from four cross-reference numbers (F3/F4/F5 and section 6.3)" 一句对新增数字的枚举不完整——除交叉引用编号外，新增的 §0.4 术语表还引入了文件名与列名、以及对既有几何量的复述（如 32 层 × 2 类模块 = 64 站点），这些 token 同样出现在增量中。（若按未归一化的原始多重集比对，唯一减少的数字片段来自旧主报告哈希的短写法 `8ce00c3b…fff4`（前缀与尾部）——属哈希引用随同步替换，不是实验数字。）**「没有任何数字消失、没有既有数字被改动」这一结论成立**；准确表述见 `reports/HASH_DRIFT_NOTES.md` §七「数字纪律」。提交信息按既定纪律**不回改**，更正记于本行。
 

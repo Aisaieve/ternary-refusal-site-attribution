@@ -122,15 +122,15 @@ ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语
 
 ## 引用 / Citation
 
-> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.7 为占位）。
-> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.7 carries placeholders).
+> 预印本与 Zenodo DOI 将在首次公开发布后回填（本仓库 v1.0.8 为占位）。
+> Preprint and Zenodo DOI are back-filled after the first public release (v1.0.8 carries placeholders).
 
 ```bibtex
 @techreport{bonsai_refusal_site_attribution_2027,
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.7)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.8)}
 }
 ```
 
@@ -151,6 +151,7 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 | 发布前隐私与绝对路径审计：本地用户名 61 → 0，脚本改为环境变量可移植，v1.0.4 |
 | 2027-01-01 | 本仓库 v1.0.0（GitHub + Zenodo） |
 | 2027-01-01 | 技术报告表述清理：删除作者自评与内部黑话、新增 §0.4 术语表（**不改任何数字/标签/判决**），v1.0.7 |
+| 2027-01-01 | Zenodo 归档触发版：`ETHICS.md` §A.8 时点承诺与已公开状态对齐、第 5 项填实（issue tracker），v1.0.8 |
 
 ---
 ---
@@ -189,7 +190,7 @@ See `RELEASE_NOTES.md`. In short: the `D_eff` "falsification" is most likely a n
   title   = {Bonsai Refusal Site Attribution: Write Site, Not Write Amount, Governs Refusal Removal in a Low-Bit Stack},
   author  = {{Bonsai Refusal Editing Project}},
   year    = {2027},
-  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.7)}
+  note    = {Preprint + artifact. Zenodo DOI: 10.5281/zenodo.XXXXXXX (v1.0.8)}
 }
 ```
 
