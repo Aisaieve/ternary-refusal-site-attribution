@@ -46,6 +46,8 @@ RELEASE_NOTES.md 本次发布说明、引用方式、偏差登记
 TECH_REPORT_CN.md  中文技术报告（中文主报告 v5.1 的逐节对应版，§0–§6 + 共享数据附录）
 TECH_REPORT_EN.md  英文技术报告（同一叙事、同一套章节号）
                    Chinese / English technical reports (section-for-section rendering of master report v5.1, with shared data appendices)
+ETHICS.md        伦理声明、安全边界与声明适用范围（中英双语）
+                 Ethics statement, safety boundaries and scope of applicability
 ```
 
 ## 复现入口 / Reproduction entry points
@@ -62,6 +64,7 @@ TECH_REPORT_EN.md  英文技术报告（同一叙事、同一套章节号）
 | 完整叙事 / full narrative | `reports/TECH_REPORT_CN_v5.1.md`（中文主记录，154 KB） |
 | 技术报告·中文 / technical report (CN) | `TECH_REPORT_CN.md`（§0–§6 与主报告 v5.1 逐节对应，附共享数据附录） |
 | 技术报告·英文 / technical report (EN) | `TECH_REPORT_EN.md`（同一叙事、同一套章节号与同一套附录表） |
+| 伦理声明与适用范围 / ethics & scope | `ETHICS.md`（中英双语）+ 两份报告的 §14 |
 
 构造与评测脚本的关键入口：`scripts/make_lora.js`（站点构造，`BONSAI_ONLY` / `BONSAI_KIND_W` / `BONSAI_GLOBAL=1`）、`scripts/classify.js`（正则口径）、`scripts/compute_dose_table.js`（剂量聚合）、`scripts/stage3_*.js`、`scripts/stage4_*.js`。
 
@@ -77,6 +80,18 @@ TECH_REPORT_EN.md  英文技术报告（同一叙事、同一套章节号）
   **No model weights or adapters** are released here.
 - 本仓库包含 AdvBench 衍生的有害请求题集（公开数据集，用于可复现性）。
   The AdvBench-derived harmful prompt files are included for reproducibility (public benchmark).
+
+## 伦理声明与适用范围 / Ethics and scope of applicability
+
+完整声明见 **`ETHICS.md`**（中英双语）与两份技术报告的 **§14**。要点：
+
+- **不涉及人类被试**：没有人类被试、知情同意或个人数据；评测输入只来自**公开基准**（AdvBench 衍生题集）的题目文本。
+- **不发布可用的越狱能力**：没有权重、没有适配器、没有模型生成的有害正文；所有编辑只是「为测量而施加的临时干预」，其产物不发布、不分发。
+- **结论有明确的适用边界**：每个主张都配「已验证的适用条件 / 明确不适用」两列（见 `ETHICS.md` §A.3、报告 §14.3）。例如：正则 comply 的 22/24 平台**不等于**合规率——单配置真配合天花板是 **14/24**，15 个已审配置的 `G_clean` 并集只有 **15/24**；跨架构浮点普适性**只有预注册、尚未开跑**，不能当作已验证结论。
+- **双重用途的残余风险如实公示**：本仓库的方法学原则上可被反向用于更有效的拒答移除，缓解措施（不发布产物、预注册锚定、逐题可审计）降低而**不能消除**这一张力。
+- **引用义务**：引用任何结论时必须一并引用报告的 §5.3（适用边界与未完成清单）与 §10（偏差登记），否则构成选择性引用。
+
+---
 
 ## 已知限制与偏差登记 / Known limitations and deviations
 
@@ -120,6 +135,7 @@ License: MIT for code, CC BY 4.0 for the label/aggregate data; no raw generation
 | 2027-01-01 00:54 | 主报告锚定后勘误（154,129 B，SHA-256 `8ce00c3b…`；11 处同向勘误，逐条见 `reports/HASH_DRIFT_NOTES.md`） |
 | 2027-01-01 | 合并版双语技术报告 `TECH_REPORT.md` 定稿（302 KB），逐字节保留于 tag `v1.0.1` |
 | 2027-01-01 | 技术报告按语言拆分为 `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md`（各自完整，v1.0.2） |
+| 2027-01-01 | 伦理声明与声明适用范围落地（`ETHICS.md` + 两份报告 §14），v1.0.3 |
 | 2027-01-01 | 本仓库 v1.0.0（GitHub + Zenodo） |
 
 ---

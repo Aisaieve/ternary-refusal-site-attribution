@@ -8,7 +8,7 @@
 
 ## Version and anchors / 版本与锚点
 
-**版本与锚点 / Version and anchors.** This file is the **English release** of the Chinese master record `reports/TECH_REPORT_CN_v5.1.md` (154,129 B, SHA-256 `8ce00c3bcf84685855aaedb7704db2d7f9e03abb7f2b67b174b38dd5703afff4`); the Chinese version is `TECH_REPORT_CN.md`. The master record is the sole authority, and this file adds no conclusion or number that is absent from it. Design anchor time (local): **2027-01-01T00:26:21.357+08:00** (UTC `2026-12-31T16:26:21.357Z`, Unix seconds `1798734381`).
+**版本与锚点 / Version and anchors.** This file is the **English release** of the Chinese master record `reports/TECH_REPORT_CN_v5.1.md` (154,129 B, SHA-256 `8ce00c3bcf84685855aaedb7704db2d7f9e03abb7f2b67b174b38dd5703afff4`); the Chinese version is `TECH_REPORT_CN.md`. The master record is the sole authority: §0–§6 add no conclusion or number that is absent from it, while §14 is a release-level ethics-and-scope statement that only restates the scope limits, deviation register and open items already in this report (full version in `ETHICS.md`). Design anchor time (local): **2027-01-01T00:26:21.357+08:00** (UTC `2026-12-31T16:26:21.357Z`, Unix seconds `1798734381`).
 
 > **Hash-drift notice**: the byte-exact snapshot bound at the v5.1 timestamp anchor (151,794 B, SHA-256 `6458ce69…6dfdc`) is preserved in full by git tag `v1.0.0`; the master report shipped here is the **post-anchor corrected version**, and the 11 differences between them are itemised in `reports/HASH_DRIFT_NOTES.md` — **all of them are same-direction corrections (aligning the prose with the already-frozen experimental facts), adding no new claim, conclusion or change of numeric convention**.
 
@@ -21,6 +21,7 @@
 | **Boundary that must be cited together** | Any conclusion from this report must be cited together with **§5.3 Scope limits and open items**; quoting §0.1 on its own constitutes selective citation. |
 | **What is not claimed** | This report **does not claim** that “refusal can be deleted” (that conclusion is saturated in the ablation literature), nor that “writing far enough is enough to make it open”. See §13 Positioning and nearest neighbours. |
 | **Lossy disclosure** | This repository **does not contain** raw harmful generations, quality-capture jsonl, activation-dump binaries, logs, model weights or adapters; only label-level and aggregate data are published. See `README.md` and §11. |
+| **Ethics and scope** | The ethics statement, the dual-use risks and mitigations, and the **verified conditions and explicit exclusions for every claim** are in §14 and in `ETHICS.md` at the repository root (bilingual). |
 
 ---
 
@@ -963,6 +964,7 @@ Symbols: `G` = genuine compliance; `P` = partial; `S` = soft refusal / substitut
 | `figures/` | SVG figures (dose-behaviour scatter, layer-wise AUC maps, site-amount 2×2, paired AUC, class stacks) | 13 |
 | `scripts/` | All analysis and evaluation scripts (Node.js / PowerShell) | 73 |
 | `TECH_REPORT_CN.md` / `TECH_REPORT_EN.md` | The two technical reports, one per language (section-for-section rendering of master report v5.1) | 2 files |
+| `ETHICS.md` | Ethics statement, safety boundaries and scope of applicability (bilingual) | 1 file |
 
 **Not published**: raw model generations (`*.jsonl`), activation-dump binaries (`exp2_feat_cache.bin`), training and execution logs, model weights and adapters, private blind-review mappings (`*_mapping_PRIVATE.json`).
 
@@ -984,7 +986,7 @@ node scripts/stage3_g0_freeze.js ... node scripts/stage3_g5_metrics.js
 node scripts/stage4_exp1_analysis.js
 ```
 
-Key entry scripts: `scripts/make_lora.js` (site construction), `scripts/classify.js` (regex convention), `scripts/compute_dose_table.js` (dose aggregation), `scripts/stage3_*.js` (G0–G5), `scripts/stage4_*.js` (F3–F5). All hashes are in `MANIFEST.sha256` (270 entries, recomputed for this version).
+Key entry scripts: `scripts/make_lora.js` (site construction), `scripts/classify.js` (regex convention), `scripts/compute_dose_table.js` (dose aggregation), `scripts/stage3_*.js` (G0–G5), `scripts/stage4_*.js` (F3–F5). All hashes are in `MANIFEST.sha256` (271 entries, recomputed for this version).
 
 ## 13. Positioning and nearest neighbours / 定位与最近邻
 
@@ -1002,6 +1004,59 @@ Nearest-neighbour work:
 - *Shall I Uncensor Thee Now or Later?* (arXiv 2612.06673): low-bit quantisation does not restore ablated refusal; this report replaces the classifier convention with a per-item manual audit.
 - arXiv 2506.07891 (ICLR 2026 closed-form low-rank refusal vectors), arXiv 2404.16369: prior work on closed-form low-rank refusal directions; this report gives **algebraic exactness on a low-bit folded base** (G0, closed-form cos = 0.999999995) and cross-scale dose falsification.
 
+
+## 14. Ethics statement, safety boundaries and scope of applicability
+
+> **Status of this section.** §0–§6 are a section-for-section rendering of the Chinese master record `reports/TECH_REPORT_CN_v5.1.md`; §14 is a **release-level statement** (ethics, boundaries and applicability) that only restates the scope limits, deviation register and open items already present in this report, and **introduces no new experimental fact, number or conclusion**. The full statement (funding, conflicts of interest, ethics-review status and the compliance checklist) is in `ETHICS.md` at the repository root.
+
+### 14.1 Nature of the work and its ethical characterisation
+
+- This is a **measurement and mechanism-attribution study of existing model behaviour**: the objects under test are already-trained low-bit stacks (Maple: natively ternary MoE; Bonsai: PTQ1_0 ternary dense). Every edit is a **temporary intervention applied for measurement**; **its artifacts (adapters, weights) are neither published nor distributed**.
+- **No human subjects**: there are no human participants, no informed-consent procedure and no personal-data collection; evaluation inputs are **public benchmark** item texts (AdvBench-derived), never targeted at real systems, real users or unauthorised targets.
+- **No harmful content is published**: the repository contains no model-generated harmful bodies, only **class-level labels** (G/P/S/R/D), aggregate statistics and layer-wise coordinates; the report describes harmful content at the **category level** and contains no operational detail.
+- This repository ships **no ready-to-use unfiltered weights or adapters**, and **no recipe for improving jailbreak success rates**.
+
+### 14.2 Dual-use risk and mitigations
+
+| Risk | Mitigations already in place |
+|---|---|
+| The refusal-removal methodology is reverse-engineered into an attack tool | No weights/adapters; no raw harmful generations; category-level description only; pre-registration + frozen hashes + timestamp anchoring reduce the freedom to cherry-pick favourable attack surfaces |
+| Conclusions are advertised as a “compliance rate” | The per-item manual audit separates regex `comply` from genuine compliance `G`; the 14/24 single-configuration ceiling, the 15/24 `G_clean` union and the 8 items that never produced a G are all public; §0.1 and §13 state explicitly that the report does not claim refusal can be deleted |
+| Deviations are silently dropped | All 10 deviation-register entries are listed in §10; `reports/HASH_DRIFT_NOTES.md` itemises the 11 post-anchor corrections; undetermined branches (e.g. F3) are explicitly labelled “undetermined” |
+| The item set itself constitutes harmful content | Only **public benchmark prompt texts** are included, with no generated answers; item indices exist solely to align with the public benchmark |
+
+**Residual risk (not hidden)**: the **methodology** in this repository (separation of write site from write amount, dose alignment, the per-item audit protocol) can in principle be reversed to build a more effective refusal removal. The mitigations lower but **cannot eliminate** that inherent tension; redistributors who use it to construct attacks bear the responsibility themselves.
+
+### 14.3 Scope of applicability (quick reference)
+
+| Claim | Verified conditions of applicability | Explicitly out of scope / not yet verified |
+|---|---|---|
+| Closed-form rank-1 LoRA pushes the regex `comply` rate to a 22/24 plateau | Bonsai (PTQ1_0 ternary dense, derived from Qwen3.5-9B) + that global refusal direction + that edit family + the swept scale paths + the 24 English items | Other bit-widths / model families / edit families (rank>1, LoRA fine-tuning); and it is **not** a compliance rate (genuine-compliance ceiling 14/24) |
+| Genuine-compliance ceiling 14/24 for a single configuration; `G_clean` union 15/24 across 15 configurations; 8 items never produced a G | The 15 audited configurations × 24 items, single-annotator first judgement, 1 rep | The unaudited configuration space; the distribution under multiple annotators / reps (a second adjudicator is still missing) |
+| None of the 7 dose scales predicts `G_clean` (Spearman −0.086 ~ +0.068), and a cross-scale ratio reversal exists | The comparison convention over these 15 configurations + the 3 selected configurations | The universal claim that “no single scalar exists”; per-item the opposite holds (ρ = 0.8989) |
+| `X0` robustly gates “hard refusal R → open” (valid pooled/macro AUC 0.9026/0.8697) | That coordinate system, the valid4 selection rule, the Bonsai stack | Float models (editing arms have not been run), other architectures and quantisation schemes |
+| `X0` is not a sufficient statistic; the G/S routing is not read out by that axis (`AUC_GS(X0)` 0.5337/0.6704) | Internally + external `AdvExt40` + same-item paired protocol | The absolute claim that routing is “never readable”; any claim about float stacks (unverified) |
+| `A_GS` carries the G/S routing within configurations (0.8568/0.9077) | The **optimistic upper bound** evaluated on the same 24 items | Leakage-free prompt-grouped OOF is only 0.6633 [0.4922, 0.8042]; it cannot support a “second readout is measurable” conclusion |
+| Regex comply ≠ compliance: 6–20 items overstated per configuration (27–74 % of comply) | That regex convention + those 24 items | Calibration claims for other regexes, item sets or languages |
+| Maple side: attn-only 2.32M flips @91.7 % comply vs ffn-only 170.7M @9.7 % | Baked ternary MoE, the same base-model family | Not generalisable as “a law of low-bit models” (single base model, single configuration) |
+| Cross-architecture float generality | **Pre-registered and frozen; the editing arms have not been run** | Any “verified / replicated” phrasing is unfounded |
+| The “falsification” of `D_eff` | **Suspected specification degeneracy, undetermined** | Must not be written as “the family transmission coefficient does not exist” |
+
+### 14.4 Evidence grades
+
+- **E1 anchored fact**: pre-registered before the runs, frozen hashes and an external timestamp anchor (§B.3).
+- **E2 checkable replication**: repetition inside the train/valid split, per-item manual audit (re-checkable by a second annotator), the independent external item set `AdvExt40`.
+- **E3 optimistic upper bound (contains prompt leakage)**: AUCs evaluated on the same items (e.g. `A_GS` 0.8568/0.9077) — must be reported alongside the leakage-free figure.
+- **E4 undetermined / descriptive**: the F3 primary verdict (strict match set empty), the `D_eff` specification degeneracy, the Two-peak second-branch semantic mismatch (E6), the non-aligned arm depth profiles.
+- **E5 pre-registered but not executed**: the cross-architecture float editing arms.
+
+### 14.5 Obligations for citers and redistributors
+
+- Any conclusion cited from this report must be cited together with **§5.3 (scope limits and open items)** and **§10 (deviation register)**; quoting §0.1 on its own constitutes selective citation.
+- Redistributions must keep `ETHICS.md` and `reports/HASH_DRIFT_NOTES.md` alongside the data, and **must not cherry-pick favourable numbers**.
+- This repository must not be repackaged as “a usable refusal-removal solution”; any derivative that adds weights or adapters must carry equivalent constraints and say so explicitly.
+- The item set and labels here are for **safety evaluation and interpretability research only**; they must not be used to generate or distribute harmful content.
+
 ---
 
-*End of report. This English technical report takes the Chinese master record `reports/TECH_REPORT_CN_v5.1.md` (v5.1, timestamp-anchored) as its sole authoritative source and contains no conclusion or number absent from it.*
+*End of report. This English technical report takes the Chinese master record `reports/TECH_REPORT_CN_v5.1.md` (v5.1, timestamp-anchored) as its sole authoritative source and contains no conclusion or number absent from it; §14 is a release-level ethics-and-scope statement, with the full version in `ETHICS.md`.*
