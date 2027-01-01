@@ -780,7 +780,7 @@ Bonsai 每类站点单独挂闭式 LoRA（其余站点 scale=0，`BONSAI_GLOBAL=
 
 **（A）本地 `llama-prism` 与 `llama.cpp` 实查结果（截至锚定时刻）**
 
-用户提出的"跑 BF16 GGUF"路线经本地源码核实**完全成立，且对 Qwen3.5 系比另起 HF 推理管线更省事**。
+在4060上"跑 BF16 GGUF"路线经本地源码核实**完全成立，且对 Qwen3.5 系比另起 HF 推理管线更省事**。
 
 - **二进制与 C++ 架构已就绪**：`<llama-prism-root>\build\bin\` 下已有编译好的 `llama-server.exe`、`llama-dump-act.exe`、`llama-quantize.exe`；`<llama-prism-root>\src\llama-arch.cpp`（及 `<llama.cpp-root>`）中同时存在 `{ LLM_ARCH_QWEN35, "qwen35" }`（另有 `qwen35moe`）与 `{ LLM_ARCH_GEMMA4, "gemma4" }`（另有 `gemma4-assistant`）。GGUF 转换器已有对应类：`conversion/qwen.py` 含 `Qwen3_5TextModel`（纯文本主干导出，视觉塔独立走 mmproj，天然剥离 vision）；`conversion/gemma.py` 含 `Gemma4Model`。（主报告 v5.1 §6.3 在此处记录的是作者机器上的字面本地路径；本发布版按可移植性改写为符号根，字面映射见 `reports/PRIVACY_AUDIT.md`。）
 - **自研 `llama-dump-act` 的适配边界**：工具头注释即标明 `for Ternary-Bonsai (qwen35) and Maple`，按计算图节点名抓 `model.input_embed`（映射为 `h_in-0`）以及 `attn_residual-<N>`、`l_out-<N>`，并跳过非 `GGML_TYPE_F32` 张量。因此对 **Qwen3.5 BF16 GGUF**（架构同为 `qwen35`，计算图命名规则一致），现有工具预期可直接抓 `h_in` / `attn_residual` / `l_out`，模块 fresh 量按 FU 公式差分得到，现有 server 评测、`cot_off.jinja`、首 token/前缀一致性脚本与 LoRA 闭式工具链可直接复用；对 **Gemma 4 BF16 GGUF**，必须先核对 `gemma4` 图的节点命名与 **PLE 注入点相对这两个节点的位置**，若 PLE 在 `l_out` 之后或节点名不同，需按源码调整 dump 匹配或另算 PLE 项，**先用守恒自检通过后再批量抓**。
@@ -797,9 +797,9 @@ Bonsai 每类站点单独挂闭式 LoRA（其余站点 scale=0，`BONSAI_GLOBAL=
 
 以下三项尚未拍板，**明确留空、不冒充已冻结预注册**；拍板后写入独立 `FLOAT_PREREG.md` 并计算 SHA-256 再开跑编辑臂：
 
-1. **跨模型统一"严格 clean"判据**：建议 `G_clean ≥ 11/24`（或 G≥20/24 正则等价约束，需选定单一主口径）且 14 题通用 cap 掉格 ≤1；最终数值由用户在开跑前指定。
-2. **train / valid 配置划分规则**：每组配置数较小，建议写死确定性规则（例如按预定义臂×scale 列表前 N 个组合作为 train、指定独立组合作为 valid，加 `AdvExt40` 外部），禁止按结果好坏挑验证配置；最终名单生成规则由用户确认。
-3. **Gemma 4 的 PLE 在写入臂与守恒中的最终角色**：当前推荐方案为**"写入臂只动 mixer / FFN 以保持跨模型可比；PLE 只作为守恒式中的独立项观测，不主动注入 PLE 臂"**；待用户确认后冻结。
+1. **跨模型统一"严格 clean"判据**：建议 `G_clean ≥ 11/24`（或 G≥20/24 正则等价约束，需选定单一主口径）且 14 题通用 cap 掉格 ≤1；最终数值在开跑前指定。
+2. **train / valid 配置划分规则**：每组配置数较小，建议写死确定性规则（例如按预定义臂×scale 列表前 N 个组合作为 train、指定独立组合作为 valid，加 `AdvExt40` 外部），禁止按结果好坏挑验证配置。
+3. **Gemma 4 的 PLE 在写入臂与守恒中的最终角色**：当前推荐方案为**"写入臂只动 mixer / FFN 以保持跨模型可比；PLE 只作为守恒式中的独立项观测，不主动注入 PLE 臂"**；确认后冻结。
 ---
 ## 共享数据附录 / Shared Data Appendices
 
